@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Apple devices render the real system font (SF Pro). Inter, with optical sizing, is the stand-in elsewhere and is only downloaded there. -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <script>
 document.documentElement.classList.add("js");
 (() => {   // night mode: a saved choice wins, otherwise follow the device setting
@@ -33,8 +33,10 @@ document.documentElement.classList.add("js");
 /* Design tokens measured from apple.com's own stylesheets (Dec 2026) */
 :root{
   --ink:#1d1d1f;--ink2:#6e6e73;--ink3:#86868b;--bg:#fff;--tile:#f5f5f7;--card:#f5f5f7;--line:#d2d2d7;
-  --blue:#0071e3;--blue-hover:#0076df;--blue-active:#006edb;--link:#0066cc;--link-dark:#2997ff;
-  --grad:linear-gradient(90deg,#ff7a1a 0%,#ff3b6b 55%,#b44cff 100%);
+  /* accent palette: Color Hunt 1B262C / 0F4C75 / 3282B8 / BBE1FA */
+  --slate:#1B262C;--navy:#0F4C75;--accent:#3282B8;--ice:#BBE1FA;
+  --blue:var(--navy);--blue-hover:#1b5f8f;--blue-active:#0b3b5c;--btn-text:#fff;--link:var(--navy);--link-dark:var(--ice);
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
   --text:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
   --display:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
   --ease:cubic-bezier(.4,0,.6,1);--ease-reveal:cubic-bezier(.28,.11,.32,1);
@@ -45,7 +47,8 @@ document.documentElement.classList.add("js");
   color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --ink:#f5f5f7;--ink2:#a1a1a6;--ink3:#86868b;--bg:#111111;--tile:#161617;--card:#1d1d1f;--line:#424245;--link:#2997ff;
+  --ink:#f5f5f7;--ink2:#a1a1a6;--ink3:#86868b;--bg:#111111;--tile:#161617;--card:#1d1d1f;--line:#424245;--link:var(--ice);
+  --blue:var(--ice);--blue-hover:#d4ecfc;--blue-active:#a6d4f2;--btn-text:var(--slate);
   --nav-bg:rgba(22,22,23,.8);--nav-line:rgba(255,255,255,.16);--tray-bg:rgba(22,22,23,.96);--tray-line:rgba(255,255,255,.14);
   --dark-bg:#161617;--black-card:#111111;--black-card-line:#333336;--footer-link:#d2d2d7;
   --sheet-bg:rgba(29,29,31,.96);--sheet-pre:#111111;--btn2:#333336;--avatar-shadow:0 8px 30px rgba(0,0,0,.6);
@@ -91,7 +94,7 @@ img{max-width:100%;height:auto;display:block}
 .gnav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
 .gnav ul a{font-size:12px;line-height:1.3333733333;letter-spacing:-.01em;color:var(--ink);opacity:.88}
 .gnav ul a:hover{opacity:1;color:var(--link);text-decoration:none}
-.gnav .cta{font-size:12px;line-height:1.3333733333;letter-spacing:-.01em;background:var(--blue);color:#fff;padding:4px 11px;border-radius:980px;min-width:28px;text-align:center}
+.gnav .cta{font-size:12px;line-height:1.3333733333;letter-spacing:-.01em;background:var(--blue);color:var(--btn-text);padding:4px 11px;border-radius:980px;min-width:28px;text-align:center}
 .gnav .cta:hover{text-decoration:none;background:var(--blue-hover)}
 .gnav .theme{display:grid;background:none;border:0;padding:6px;margin:0 -6px;color:var(--ink);opacity:.88;cursor:pointer;line-height:0;border-radius:50%}
 .gnav .theme:hover{opacity:1}
@@ -99,7 +102,6 @@ img{max-width:100%;height:auto;display:block}
 .gnav .theme .sun{opacity:0;transform:rotate(-90deg) scale(.4)}
 [data-theme="dark"] .gnav .theme .sun{opacity:1;transform:none}
 [data-theme="dark"] .gnav .theme .moon{opacity:0;transform:rotate(90deg) scale(.4)}
-[data-theme="dark"] .pill.ghost:hover{color:#000 !important}
 .gnav .chevron{display:none;background:none;border:0;padding:8px;margin:0 -8px 0 0;color:var(--ink);cursor:pointer;line-height:0}
 .gnav .chevron svg{width:12px;height:8px;transition:transform .32s var(--ease)}
 @media (max-width:734px){
@@ -124,20 +126,23 @@ img{max-width:100%;height:auto;display:block}
 .dark .eyebrow{color:var(--ink3)}
 .dark .sub{color:#f5f5f7}
 .muted{color:var(--ink2)}.dark .muted{color:#a1a1a6}
-.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl{color:var(--accent)}
+.headline .hl,.h2 .hl{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.08em;letter-spacing:-.01em}
 @media (max-width:1068px){.tile{padding:100px 22px}}
 @media (max-width:734px){.tile{padding:72px 22px}}
 
 /* buttons: Apple pill, 17px, 12px x 22px */
 .links{display:flex;gap:16px 20px;justify-content:center;flex-wrap:wrap;margin-top:32px;align-items:center}
-.pill{display:inline-block;font:400 17px/1.1764805882 var(--text);letter-spacing:-.022em;background:var(--blue);color:#fff !important;
+.pill{display:inline-block;font:400 17px/1.1764805882 var(--text);letter-spacing:-.022em;background:var(--blue);color:var(--btn-text) !important;
   padding:12px 22px;border-radius:980px;min-width:28px;text-align:center;border:1px solid transparent;transition:background-color .2s var(--ease),color .2s var(--ease)}
 .pill:hover{background:var(--blue-hover);text-decoration:none}
 .pill:active{background:var(--blue-active)}
 .pill.ghost{background:transparent;color:var(--link) !important;border-color:var(--link)}
-.pill.ghost:hover{background:var(--link);color:#fff !important}
+.pill.ghost:hover{background:var(--link);color:var(--btn-text) !important}
 .dark .pill.ghost{color:var(--link-dark) !important;border-color:var(--link-dark)}
-.dark .pill.ghost:hover{background:var(--link-dark);color:#000 !important}
+.dark .pill.ghost:hover{background:var(--link-dark);color:var(--slate) !important}
+.dark .pill:not(.ghost){background:var(--ice);color:var(--slate) !important}
+.dark .pill:not(.ghost):hover{background:#d4ecfc}
 .chev{font-size:17px;letter-spacing:-.022em}
 .chev::after{content:"\00a0\203A";font-size:1.15em;line-height:0}
 
@@ -172,7 +177,7 @@ img{max-width:100%;height:auto;display:block}
 @media (max-width:734px){.grid{grid-template-columns:1fr}.card{padding:48px 24px 44px}.card h3{font-size:24px;line-height:1.1666666667;letter-spacing:.009em}.card .big{font-size:32px;line-height:1.125;letter-spacing:.004em}}
 
 /* project */
-.shot{margin:56px auto 0;border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 80px rgba(255,90,40,.16)}
+.shot{margin:56px auto 0;border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 80px rgba(50,130,184,.22)}
 .specs{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 24px;margin:56px auto 0;max-width:860px}
 .specs b{display:block;font:600 40px/1.1 var(--display);letter-spacing:0}
 .specs span{display:block;margin-top:6px;font-size:14px;line-height:1.4285914286;letter-spacing:-.016em;color:#a1a1a6}
@@ -210,7 +215,7 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-web
 .sheet pre{margin:14px 20px 4px;padding:14px 16px;background:var(--sheet-pre);border:1px solid var(--line);border-radius:14px;font:14px/1.45 var(--text);letter-spacing:-.016em;white-space:pre-wrap;text-align:left;color:var(--ink2);max-height:34vh;overflow:auto}
 .sheet .acts{display:grid;gap:8px;padding:14px 20px 20px}
 .sheet .acts a,.sheet .acts button{display:block;width:100%;text-align:center;font:400 17px/1.1764805882 var(--text);letter-spacing:-.022em;padding:14px;border-radius:14px;border:0;cursor:pointer;text-decoration:none}
-.sheet .primary{background:var(--blue);color:#fff}
+.sheet .primary{background:var(--blue);color:var(--btn-text)}
 .sheet .secondary{background:var(--btn2);color:var(--ink)}
 .sheet .cancel{background:transparent;color:var(--link)}
 @media (prefers-reduced-motion:no-preference){dialog.sheet[open]{animation:up .32s var(--ease-reveal)}@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}}
@@ -253,7 +258,7 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-web
 <section class="tile hero" id="top" aria-labelledby="hero-h">
   <div class="inner">
     <img class="avatar reveal" src="assets/photo.jpg" width="800" height="800" alt="Portrait of Aryan Kumar">
-    <p class="tag reveal">Aryan Kumar · <span class="grad">Business Analyst</span></p>
+    <p class="tag reveal">Aryan Kumar · <span class="hl">Business Analyst</span></p>
     <h1 class="headline reveal" id="hero-h">Data in.<br>Decisions out.</h1>
     <p class="sub reveal">I turn messy business data into decisions, and repetitive work into automation. Right now that's AI&#8209;led sales enablement for <strong>Hero MotoCorp's dealer network</strong>.</p>
     <div class="links reveal">
@@ -267,12 +272,12 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-web
 <section class="tile dark" id="highlights" aria-labelledby="hl-h">
   <div class="inner">
     <p class="eyebrow reveal">What I do</p>
-    <h2 class="h2 reveal" id="hl-h">Four verbs. <span class="grad">One job.</span></h2>
+    <h2 class="h2 reveal" id="hl-h">Four verbs. <span class="hl">One job.</span></h2>
     <div class="stats" role="list">
-      <div class="stat reveal" role="listitem"><b class="grad">Analyse.</b><p>Campaign and learning analytics for a national dealer network</p></div>
-      <div class="stat reveal" role="listitem"><b class="grad">Automate.</b><p>Python and Gen AI workflows that take the manual work out of reporting</p></div>
-      <div class="stat reveal" role="listitem"><b class="grad">Enable.</b><p>Sales-enablement content that sales teams actually use</p></div>
-      <div class="stat reveal" role="listitem"><b class="grad">Plan.</b><p>Communication plans for programmes at national scale</p></div>
+      <div class="stat reveal" role="listitem"><b class="hl">Analyse.</b><p>Campaign and learning analytics for a national dealer network</p></div>
+      <div class="stat reveal" role="listitem"><b class="hl">Automate.</b><p>Python and Gen AI workflows that take the manual work out of reporting</p></div>
+      <div class="stat reveal" role="listitem"><b class="hl">Enable.</b><p>Sales-enablement content that sales teams actually use</p></div>
+      <div class="stat reveal" role="listitem"><b class="hl">Plan.</b><p>Communication plans for programmes at national scale</p></div>
     </div>
   </div>
 </section>
@@ -282,32 +287,32 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-web
   <div class="tile" style="padding-bottom:48px">
     <div class="inner">
       <p class="eyebrow reveal">Selected work</p>
-      <h2 class="h2 reveal">Problem. Fix. <span class="grad">Result.</span></h2>
+      <h2 class="h2 reveal">Problem. Fix. <span class="hl">Result.</span></h2>
     </div>
   </div>
   <div class="grid">
     <article class="card wide reveal">
       <div class="kicker">Hero MotoCorp · 2026</div>
       <h3>Delivery, fixed.</h3>
-      <div class="big grad">More messages landed.</div>
+      <div class="big hl">More messages landed.</div>
       <p class="copy">Training messages weren't reliably reaching dealer sales staff. I traced the failures to their <strong>root causes</strong>, set new send rules, and tested <strong>targeted templates against generic ones</strong>. Delivery improved the following month, and the findings and a way-forward plan went to leadership.</p>
     </article>
     <article class="card reveal">
       <div class="kicker">Hero MotoCorp · 2026</div>
       <h3>Reporting, automated.</h3>
-      <div class="big grad">Hours back.</div>
+      <div class="big hl">Hours back.</div>
       <p class="copy">A <strong>Python + Gen AI workflow</strong> that pulls campaign reports into trackers and leadership decks, turning a manual reporting cycle into a quick refresh.</p>
     </article>
     <article class="card reveal">
       <div class="kicker">CISPL · 2025</div>
       <h3>Bids, scored.</h3>
-      <div class="big grad">Sharper calls.</div>
+      <div class="big hl">Sharper calls.</div>
       <p class="copy">A <strong>data-driven scoring model</strong> for enterprise ERP bids, with evaluation automated through Python and structured prompts. Requirements captured as BRDs/FRDs and user stories.</p>
     </article>
     <article class="card wide reveal">
       <div class="kicker">Hero MotoCorp · 2026</div>
       <h3>A national competition, planned.</h3>
-      <div class="big grad">Nationwide.</div>
+      <div class="big hl">Nationwide.</div>
       <p class="copy">End-to-end communications for a <strong>nationwide sales-skills competition</strong>: stage-by-stage email and WhatsApp plans, plus a review of the training vendor's proposal. Also festive-offer one-pagers and comparative-selling guides in <strong>multiple Indian languages</strong>.</p>
     </article>
   </div>
@@ -317,7 +322,7 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-web
 <section class="tile dark" id="project" aria-labelledby="pj-h" style="margin-top:12px">
   <div class="inner">
     <p class="eyebrow reveal">GBA Reel Pipeline · open source</p>
-    <h2 class="headline reveal" id="pj-h">Raw clips in.<br><span class="grad">Reels out.</span></h2>
+    <h2 class="headline reveal" id="pj-h">Raw clips in.<br><span class="hl">Reels out.</span></h2>
     <p class="sub reveal">An AI-assisted editing pipeline for my car-review page. Whisper transcribes Hinglish, dead air disappears without clipping a word, and captions, graphics and sound land on cue.</p>
     <div class="links reveal">
       <a class="pill" href="https://github.com/aryan-kumar-git/gba-reel-pipeline">View on GitHub</a>
@@ -366,7 +371,7 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-web
 <!-- CONTACT -->
 <section class="tile" id="contact" aria-labelledby="ct-h">
   <div class="inner">
-    <h2 class="headline reveal" id="ct-h">Let's <span class="grad">talk.</span></h2>
+    <h2 class="headline reveal" id="ct-h">Let's <span class="hl">talk.</span></h2>
     <p class="sub reveal muted">Business analysis, AI in sales, or cars. Email or LinkedIn is the quickest way to reach me.</p>
     <div class="links reveal">
       <a class="pill" href="mailto:worksaryankumar@gmail.com">worksaryankumar@gmail.com</a>
