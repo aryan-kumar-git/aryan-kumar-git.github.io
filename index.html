@@ -124,6 +124,20 @@ footer{background:var(--tile);color:#6e6e73;font-size:12px;padding:20px 22px 34p
 footer .in{max-width:980px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
 footer a{color:#424245}
 
+/* request-resume sheet */
+dialog.sheet{border:0;padding:0;border-radius:22px;width:min(420px,calc(100% - 24px));background:rgba(251,251,253,.96);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog.sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sheet .hd{padding:24px 24px 6px;text-align:center}
+.sheet h2{font-size:21px;font-weight:600;letter-spacing:-.02em}
+.sheet .hd p{margin:6px 0 0;font-size:14px;color:var(--ink2)}
+.sheet pre{margin:14px 20px 4px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:14px;font:14px/1.45 var(--font);white-space:pre-wrap;text-align:left;color:var(--ink2);max-height:34vh;overflow:auto}
+.sheet .acts{display:grid;gap:8px;padding:14px 20px 20px}
+.sheet .acts a,.sheet .acts button{display:block;width:100%;text-align:center;font:500 17px var(--font);padding:13px;border-radius:14px;border:0;cursor:pointer;text-decoration:none}
+.sheet .primary{background:var(--blue);color:#fff}
+.sheet .secondary{background:#e8e8ed;color:var(--ink)}
+.sheet .cancel{background:transparent;color:var(--link)}
+@media (prefers-reduced-motion:no-preference){dialog.sheet[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}}
+
 /* scroll reveal (only when JS runs, never for reduced motion) */
 .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .reveal.in{opacity:1;transform:none}
@@ -158,7 +172,7 @@ footer a{color:#424245}
     <p class="sub reveal">I turn messy business data into decisions, and repetitive work into automation. Right now that's AI-led sales enablement for <strong>Hero MotoCorp's dealer network</strong>.</p>
     <div class="links reveal">
       <a class="pill" href="mailto:worksaryankumar@gmail.com">Get in touch</a>
-      <a class="pill ghost" href="mailto:worksaryankumar@gmail.com?subject=Resume%20request&amp;body=Hi%20Aryan%2C%0D%0A%0D%0AI%27d%20like%20to%20request%20your%20resume%20for%20a%20role%20we%27re%20hiring%20for.%0D%0A%0D%0AJob%20title%3A%20%0D%0A%0D%0AKey%20requirements%3A%20%0D%0A%0D%0ASalary%20range%3A%20%0D%0A%0D%0AThanks%2C%0D%0A">Request resume</a>
+      <a class="pill ghost req" href="mailto:worksaryankumar@gmail.com?subject=Resume%20request&amp;body=Hi%20Aryan%2C%0D%0A%0D%0AI%27d%20like%20to%20request%20your%20resume%20for%20a%20role%20we%27re%20hiring%20for.%0D%0A%0D%0AJob%20title%3A%20%0D%0A%0D%0AKey%20requirements%3A%20%0D%0A%0D%0ASalary%20range%3A%20%0D%0A%0D%0AThanks%2C%0D%0A">Request resume</a>
     </div>
   </div>
 </section>
@@ -276,10 +290,21 @@ footer a{color:#424245}
 </section>
 </main>
 
+<dialog class="sheet" id="reqSheet" aria-labelledby="reqTitle">
+  <div class="hd"><h2 id="reqTitle">Request my resume</h2><p>Fill in the three lines and send. I'll reply with my resume.</p></div>
+  <pre id="reqText"></pre>
+  <div class="acts">
+    <a class="primary" id="reqGmail" href="#">Open in Gmail</a>
+    <a class="secondary" id="reqMail" href="#">Open in another email app</a>
+    <button class="secondary" id="reqCopy" type="button">Copy template</button>
+    <button class="cancel" id="reqClose" type="button">Cancel</button>
+  </div>
+</dialog>
+
 <footer>
   <div class="in">
     <span>Copyright © 2026 Aryan Kumar. Hosted on GitHub Pages.</span>
-    <span><a href="https://github.com/aryan-kumar-git" rel="me noopener">GitHub</a> · <a href="https://www.instagram.com/gear.badal.aryan/" rel="noopener">Instagram</a> · <a href="mailto:worksaryankumar@gmail.com?subject=Resume%20request&amp;body=Hi%20Aryan%2C%0D%0A%0D%0AI%27d%20like%20to%20request%20your%20resume%20for%20a%20role%20we%27re%20hiring%20for.%0D%0A%0D%0AJob%20title%3A%20%0D%0A%0D%0AKey%20requirements%3A%20%0D%0A%0D%0ASalary%20range%3A%20%0D%0A%0D%0AThanks%2C%0D%0A">Request resume</a></span>
+    <span><a href="https://github.com/aryan-kumar-git" rel="me noopener">GitHub</a> · <a href="https://www.instagram.com/gear.badal.aryan/" rel="noopener">Instagram</a> · <a class="req" href="mailto:worksaryankumar@gmail.com?subject=Resume%20request&amp;body=Hi%20Aryan%2C%0D%0A%0D%0AI%27d%20like%20to%20request%20your%20resume%20for%20a%20role%20we%27re%20hiring%20for.%0D%0A%0D%0AJob%20title%3A%20%0D%0A%0D%0AKey%20requirements%3A%20%0D%0A%0D%0ASalary%20range%3A%20%0D%0A%0D%0AThanks%2C%0D%0A">Request resume</a></span>
   </div>
 </footer>
 
@@ -291,6 +316,38 @@ footer a{color:#424245}
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
   els.forEach(e => io.observe(e));
+})();
+</script>
+<script>
+(() => {
+  const TO = "worksaryankumar@gmail.com", SUBJECT = "Resume request";
+  const BODY = "Hi Aryan,\n\nI'd like to request your resume for a role we're hiring for.\n\nJob title: \n\nKey requirements: \n\nSalary range: \n\nThanks,\n";
+  const sheet = document.getElementById("reqSheet");
+  if (!sheet || typeof sheet.showModal !== "function") return;            // old browsers keep the plain mailto link
+  const enc = encodeURIComponent, crlf = BODY.replace(/\n/g, "\r\n");
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const mailto = `mailto:${TO}?subject=${enc(SUBJECT)}&body=${enc(crlf)}`;
+  // Gmail on iPhone ignores mailto bodies, so use its own compose scheme there; elsewhere use Gmail's web compose.
+  const gmail = ios ? `googlegmail:///co?to=${enc(TO)}&subject=${enc(SUBJECT)}&body=${enc(BODY)}`
+                    : `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(TO)}&su=${enc(SUBJECT)}&body=${enc(BODY)}`;
+  document.getElementById("reqText").textContent = `To: ${TO}\nSubject: ${SUBJECT}\n\n${BODY}`;
+  const web = `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(TO)}&su=${enc(SUBJECT)}&body=${enc(BODY)}`;
+  const g = document.getElementById("reqGmail"); g.href = gmail; if (!ios) { g.target = "_blank"; g.rel = "noopener"; }
+  if (ios) g.addEventListener("click", () => {            // no Gmail app installed? fall back to Gmail in the browser
+    setTimeout(() => { if (!document.hidden) location.href = web; }, 1600);
+  });
+  document.getElementById("reqMail").href = mailto;
+  const copy = document.getElementById("reqCopy");
+  copy.addEventListener("click", async () => {
+    const text = `To: ${TO}\nSubject: ${SUBJECT}\n\n${BODY}`;
+    try { await navigator.clipboard.writeText(text); }
+    catch { const r = document.createRange(); r.selectNodeContents(document.getElementById("reqText")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand("copy"); }
+    copy.textContent = "Copied. Paste it into any email to " + TO;
+  });
+  document.getElementById("reqClose").addEventListener("click", () => sheet.close());
+  sheet.addEventListener("click", e => { if (e.target === sheet) sheet.close(); });   // tap outside to close
+  sheet.addEventListener("close", () => { copy.textContent = "Copy template"; });
+  document.querySelectorAll("a.req").forEach(a => a.addEventListener("click", e => { e.preventDefault(); sheet.showModal(); }));
 })();
 </script>
 </body>
