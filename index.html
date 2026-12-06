@@ -14,13 +14,21 @@
 <meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="Aryan Kumar, Business Analyst. Data in. Decisions out.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fbfbfd">
+<meta name="theme-color" content="#fbfbfd" id="themeColor">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Apple devices render the real system font (SF Pro). Inter, with optical sizing, is the stand-in elsewhere and is only downloaded there. -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add("js")</script>
+<script>
+document.documentElement.classList.add("js");
+(() => {   // night mode: a saved choice wins, otherwise follow the device setting
+  let t; try { t = localStorage.getItem("theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = t;
+  document.getElementById("themeColor").content = t === "dark" ? "#161617" : "#fbfbfd";
+})();
+</script>
 <style>
 /* Design tokens measured from apple.com's own stylesheets (Dec 2026) */
 :root{
@@ -31,6 +39,17 @@
   --display:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
   --ease:cubic-bezier(.4,0,.6,1);--ease-reveal:cubic-bezier(.28,.11,.32,1);
   --nav-h:52px;--radius:28px;
+  --nav-bg:rgba(251,251,253,.8);--nav-line:rgba(0,0,0,.16);--tray-bg:rgba(251,251,253,.96);--tray-line:rgba(0,0,0,.12);
+  --dark-bg:#000;--black-card:#000;--black-card-line:transparent;--footer-link:#424245;
+  --sheet-bg:rgba(251,251,253,.96);--sheet-pre:#fff;--btn2:#e8e8ed;--avatar-shadow:0 8px 30px rgba(0,0,0,.12);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --ink:#f5f5f7;--ink2:#a1a1a6;--ink3:#86868b;--bg:#000;--tile:#161617;--line:#424245;--link:#2997ff;
+  --nav-bg:rgba(22,22,23,.8);--nav-line:rgba(255,255,255,.16);--tray-bg:rgba(22,22,23,.96);--tray-line:rgba(255,255,255,.14);
+  --dark-bg:#161617;--black-card:#000;--black-card-line:#333336;--footer-link:#d2d2d7;
+  --sheet-bg:rgba(29,29,31,.96);--sheet-pre:#000;--btn2:#333336;--avatar-shadow:0 8px 30px rgba(0,0,0,.6);
+  color-scheme:dark;
 }
 @media (max-width:734px){:root{--nav-h:48px;--radius:22px}}
 *{box-sizing:border-box}
@@ -42,7 +61,7 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 h1,h2,h3{margin:0;font-family:var(--display);font-weight:600;text-wrap:balance}
 p{text-wrap:pretty}
 img{max-width:100%;height:auto;display:block}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:calc(var(--nav-h) + 8px);background:#fff;padding:8px 12px;z-index:30;border-radius:8px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:calc(var(--nav-h) + 8px);background:var(--bg);padding:8px 12px;z-index:30;border-radius:8px}
 
 /* Apple type scale: semibold (600) headlines, tracking tightens only slightly as size grows */
 .headline{font-size:80px;line-height:1.05;letter-spacing:-.015em}
@@ -60,11 +79,11 @@ img{max-width:100%;height:auto;display:block}
   .eyebrow{font-size:19px;line-height:1.2105263158;letter-spacing:.012em}
   .sub{font-size:21px;line-height:1.3809523810;letter-spacing:.011em}
 }
-@media (max-width:359px){.headline{font-size:40px;line-height:1.1;letter-spacing:0}.h2{font-size:32px;line-height:1.125;letter-spacing:.004em}}
+@media (max-width:359px){.gnav .name{font-size:17px}.gnav .menu{gap:12px}.headline{font-size:40px;line-height:1.1;letter-spacing:0}.h2{font-size:32px;line-height:1.125;letter-spacing:.004em}}
 
 /* local nav: translucent bar, 21px title, 12px links, small pill button */
-.gnav{position:sticky;top:0;z-index:20;height:var(--nav-h);background:rgba(251,251,253,.8);
-  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.16)}
+.gnav{position:sticky;top:0;z-index:20;height:var(--nav-h);background:var(--nav-bg);
+  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--nav-line)}
 .gnav .in{max-width:1024px;height:100%;margin:0 auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between}
 .gnav .name{font:600 21px/1.1428571429 var(--display);letter-spacing:.011em;color:var(--ink)}
 .gnav .name:hover{text-decoration:none}
@@ -74,6 +93,12 @@ img{max-width:100%;height:auto;display:block}
 .gnav ul a:hover{opacity:1;color:var(--link);text-decoration:none}
 .gnav .cta{font-size:12px;line-height:1.3333733333;letter-spacing:-.01em;background:var(--blue);color:#fff;padding:4px 11px;border-radius:980px;min-width:28px;text-align:center}
 .gnav .cta:hover{text-decoration:none;background:var(--blue-hover)}
+.gnav .theme{background:none;border:0;padding:6px;margin:0 -6px;color:var(--ink);opacity:.88;cursor:pointer;line-height:0;border-radius:50%}
+.gnav .theme:hover{opacity:1}
+.gnav .theme svg{width:17px;height:17px}
+.gnav .theme .sun{display:none}
+[data-theme="dark"] .gnav .theme .sun{display:block}[data-theme="dark"] .gnav .theme .moon{display:none}
+[data-theme="dark"] .pill.ghost:hover{color:#000 !important}
 .gnav .chevron{display:none;background:none;border:0;padding:8px;margin:0 -8px 0 0;color:var(--ink);cursor:pointer;line-height:0}
 .gnav .chevron svg{width:12px;height:8px;transition:transform .32s var(--ease)}
 @media (max-width:734px){
@@ -81,18 +106,18 @@ img{max-width:100%;height:auto;display:block}
   .gnav .menu{gap:16px}
   .gnav .chevron{display:block}
   .gnav ul{position:absolute;left:0;right:0;top:var(--nav-h);flex-direction:column;gap:0;padding:0 22px;
-    background:rgba(251,251,253,.96);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+    background:var(--tray-bg);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
     max-height:0;overflow:hidden;visibility:hidden;transition:max-height .32s var(--ease),visibility 0s linear .32s}
-  .gnav ul li+li{border-top:1px solid rgba(0,0,0,.12)}
+  .gnav ul li+li{border-top:1px solid var(--tray-line)}
   .gnav ul a{display:block;font-size:17px;line-height:1.4705882353;letter-spacing:-.022em;padding:12px 0;opacity:1}
-  .gnav.open ul{max-height:calc(100vh - var(--nav-h));visibility:visible;border-bottom:1px solid rgba(0,0,0,.16);transition:max-height .32s var(--ease),visibility 0s}
+  .gnav.open ul{max-height:calc(100vh - var(--nav-h));visibility:visible;border-bottom:1px solid var(--nav-line);transition:max-height .32s var(--ease),visibility 0s}
   .gnav.open .chevron svg{transform:rotate(180deg)}
 }
 
 /* tiles */
 .tile{padding:120px 22px;text-align:center;overflow:hidden}
 .tile.light{background:var(--tile)}
-.tile.dark{background:#000;color:#f5f5f7}
+.tile.dark{background:var(--dark-bg);color:#f5f5f7}
 .tile.dark a{color:var(--link-dark)}
 .inner{max-width:980px;margin:0 auto}
 .dark .eyebrow{color:var(--ink3)}
@@ -117,7 +142,7 @@ img{max-width:100%;height:auto;display:block}
 
 /* hero */
 .hero{padding-top:88px}
-.avatar{width:168px;height:168px;border-radius:50%;margin:0 auto 28px;object-fit:cover;object-position:50% 30%;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.avatar{width:168px;height:168px;border-radius:50%;margin:0 auto 28px;object-fit:cover;object-position:50% 30%;box-shadow:var(--avatar-shadow)}
 .hero .tag{font:600 21px/1.1904761905 var(--display);letter-spacing:.011em;margin:0 0 10px}
 @media (max-width:734px){.hero{padding-top:56px}.avatar{width:136px;height:136px}.hero .tag{font-size:19px;letter-spacing:.012em}}
 
@@ -133,7 +158,7 @@ img{max-width:100%;height:auto;display:block}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px;max-width:1440px;margin:0 auto}
 .card{border-radius:var(--radius);padding:64px 48px 56px;text-align:center;background:var(--tile);display:flex;flex-direction:column;align-items:center}
 .card.wide{grid-column:1/-1}
-.card.black{background:#000;color:#f5f5f7}
+.card.black{background:var(--black-card);color:#f5f5f7;box-shadow:inset 0 0 0 1px var(--black-card-line)}
 .card.black a{color:var(--link-dark)}
 .card .kicker{font-size:14px;line-height:1.2857742857;font-weight:600;letter-spacing:-.016em;color:var(--ink2);margin-bottom:10px}
 .card.black .kicker{color:var(--ink3)}
@@ -173,19 +198,19 @@ img{max-width:100%;height:auto;display:block}
 /* footer */
 footer{background:var(--tile);color:var(--ink2);font-size:12px;line-height:1.3333733333;letter-spacing:-.01em;padding:20px 22px 36px}
 footer .in{max-width:980px;margin:0 auto;display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
-footer a{color:#424245}
+footer a{color:var(--footer-link)}
 
 /* request-resume sheet (iOS-style) */
-dialog.sheet{border:0;padding:0;border-radius:22px;width:min(420px,calc(100% - 24px));background:rgba(251,251,253,.96);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog.sheet{border:0;padding:0;border-radius:22px;width:min(420px,calc(100% - 24px));background:var(--sheet-bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 dialog.sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .sheet .hd{padding:24px 24px 6px;text-align:center}
 .sheet h2{font-size:21px;line-height:1.1904761905;letter-spacing:.011em}
 .sheet .hd p{margin:6px 0 0;font-size:14px;line-height:1.4285914286;letter-spacing:-.016em;color:var(--ink2)}
-.sheet pre{margin:14px 20px 4px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:14px;font:14px/1.45 var(--text);letter-spacing:-.016em;white-space:pre-wrap;text-align:left;color:var(--ink2);max-height:34vh;overflow:auto}
+.sheet pre{margin:14px 20px 4px;padding:14px 16px;background:var(--sheet-pre);border:1px solid var(--line);border-radius:14px;font:14px/1.45 var(--text);letter-spacing:-.016em;white-space:pre-wrap;text-align:left;color:var(--ink2);max-height:34vh;overflow:auto}
 .sheet .acts{display:grid;gap:8px;padding:14px 20px 20px}
 .sheet .acts a,.sheet .acts button{display:block;width:100%;text-align:center;font:400 17px/1.1764805882 var(--text);letter-spacing:-.022em;padding:14px;border-radius:14px;border:0;cursor:pointer;text-decoration:none}
 .sheet .primary{background:var(--blue);color:#fff}
-.sheet .secondary{background:#e8e8ed;color:var(--ink)}
+.sheet .secondary{background:var(--btn2);color:var(--ink)}
 .sheet .cancel{background:transparent;color:var(--link)}
 @media (prefers-reduced-motion:no-preference){dialog.sheet[open]{animation:up .32s var(--ease-reveal)}@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}}
 
@@ -209,6 +234,7 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-web
         <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
       </ul>
+      <button class="theme" type="button" id="themeBtn" aria-label="Switch to night mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
       <button class="chevron" type="button" aria-expanded="false" aria-controls="navmenu" aria-label="Open menu"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <a class="cta" href="#contact">Contact</a>
     </div>
@@ -362,6 +388,17 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-web
   </div>
 </footer>
 
+<script>
+(() => {   // night-mode toggle: remembers the choice; with no saved choice, follows the device live
+  const root = document.documentElement, btn = document.getElementById("themeBtn"), meta = document.getElementById("themeColor");
+  const mq = matchMedia("(prefers-color-scheme: dark)");
+  const apply = t => { root.dataset.theme = t; meta.content = t === "dark" ? "#161617" : "#fbfbfd";
+    btn.setAttribute("aria-label", t === "dark" ? "Switch to day mode" : "Switch to night mode"); };
+  apply(root.dataset.theme || (mq.matches ? "dark" : "light"));
+  btn.addEventListener("click", () => { const t = root.dataset.theme === "dark" ? "light" : "dark"; apply(t); try { localStorage.setItem("theme", t); } catch (e) {} });
+  mq.addEventListener("change", e => { let saved; try { saved = localStorage.getItem("theme"); } catch (x) {} if (!saved) apply(e.matches ? "dark" : "light"); });
+})();
+</script>
 <script>
 (() => {   // mobile menu: chevron toggles the tray, like Apple's local nav
   const nav = document.getElementById("gnav"), btn = nav.querySelector(".chevron");
