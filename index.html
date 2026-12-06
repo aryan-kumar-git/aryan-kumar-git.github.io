@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aryan Kumar · Business Analyst</title>
+<meta name="description" content="Aryan Kumar, Business Analyst working on AI-led sales enablement, analytics and automation. Delhi NCR.">
+<meta property="og:title" content="Aryan Kumar · Business Analyst">
+<meta property="og:description" content="Data in. Decisions out. Business analysis, AI-led sales enablement and automation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aryan-kumar-git.github.io/">
+<meta property="og:image" content="https://aryan-kumar-git.github.io/assets/photo.jpg">
+<meta name="theme-color" content="#fbfbfd">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{
+  --ink:#1d1d1f;--ink2:#6e6e73;--paper:#fbfbfd;--tile:#f5f5f7;--line:#d2d2d7;
+  --blue:#0071e3;--link:#0066cc;--link-dark:#2997ff;
+  --grad:linear-gradient(90deg,#ff7a1a 0%,#ff3b6b 55%,#b44cff 100%);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Inter,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:52px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.47 var(--font);letter-spacing:-.022em;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.025em}
+img{max-width:100%;display:block}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:56px;background:#fff;padding:8px 12px;z-index:30;border-radius:8px}
+
+/* global nav */
+.gnav{position:sticky;top:0;z-index:20;height:48px;background:rgba(251,251,253,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+.gnav .in{max-width:1000px;height:100%;margin:0 auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between}
+.gnav .name{font-weight:600;font-size:15px;color:var(--ink);letter-spacing:-.01em}
+.gnav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+.gnav ul a{font-size:12px;color:rgba(0,0,0,.8);letter-spacing:-.01em}
+.gnav ul a:hover{color:var(--ink);text-decoration:none}
+.gnav .cta{font-size:12px;background:var(--blue);color:#fff;padding:4px 11px;border-radius:980px}
+.gnav .cta:hover{text-decoration:none;background:#0077ed}
+@media (max-width:734px){.gnav ul{display:none}}
+
+/* shared tile layout */
+.tile{padding:96px 22px;text-align:center;overflow:hidden}
+.tile.light{background:var(--tile)}
+.tile.dark{background:#000;color:#f5f5f7}
+.tile.dark a{color:var(--link-dark)}
+.inner{max-width:980px;margin:0 auto}
+.eyebrow{font-size:21px;font-weight:600;color:var(--ink2);margin:0 0 6px;letter-spacing:.004em}
+.dark .eyebrow{color:#86868b}
+.headline{font-size:clamp(40px,7vw,80px);line-height:1.05;font-weight:700;letter-spacing:-.035em}
+.h2{font-size:clamp(32px,5vw,56px);line-height:1.07;font-weight:700;letter-spacing:-.03em}
+.sub{font-size:clamp(19px,2.4vw,28px);line-height:1.25;font-weight:400;color:var(--ink);max-width:28em;margin:14px auto 0;letter-spacing:-.015em}
+.dark .sub{color:#f5f5f7}
+.muted{color:var(--ink2)}.dark .muted{color:#a1a1a6}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:28px;align-items:center}
+.pill{display:inline-block;background:var(--blue);color:#fff !important;padding:11px 22px;border-radius:980px;font-size:17px}
+.pill:hover{background:#0077ed;text-decoration:none}
+.pill.ghost{background:transparent;color:var(--blue) !important;box-shadow:inset 0 0 0 1px var(--blue)}
+.pill.ghost:hover{background:var(--blue);color:#fff !important}
+.dark .pill.ghost{color:var(--link-dark) !important;box-shadow:inset 0 0 0 1px var(--link-dark)}
+.dark .pill.ghost:hover{background:var(--link-dark);color:#000 !important}
+.chev::after{content:" ›";font-size:1.15em}
+
+/* hero */
+.hero{padding:76px 22px 88px;background:var(--paper)}
+.avatar{width:168px;height:168px;border-radius:50%;margin:0 auto 26px;object-fit:cover;object-position:50% 30%;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.hero .tag{font-size:17px;font-weight:600;margin-bottom:8px}
+.hero .tag .grad{font-weight:600}
+
+/* highlights */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 24px;margin-top:64px}
+.stat b{display:block;font-size:clamp(34px,4.4vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.stat p{margin:12px auto 0;max-width:15em;font-size:17px;color:#a1a1a6;line-height:1.35}
+@media (max-width:734px){.stats{grid-template-columns:1fr 1fr}}
+
+/* work grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;background:var(--paper)}
+.card{border-radius:22px;padding:56px 40px 48px;text-align:center;background:var(--tile);display:flex;flex-direction:column;align-items:center}
+.card.wide{grid-column:1/-1}
+.card.black{background:#000;color:#f5f5f7}
+.card.black a{color:var(--link-dark)}
+.card .kicker{font-size:14px;font-weight:600;color:var(--ink2);margin-bottom:8px;letter-spacing:-.005em}
+.card.black .kicker{color:#86868b}
+.card h3{font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:700;letter-spacing:-.03em}
+.card .big{font-size:clamp(40px,5.6vw,72px);font-weight:700;letter-spacing:-.045em;line-height:1;margin:26px 0 8px}
+.card .bigcap{font-size:15px;color:var(--ink2);margin:0}
+.card.black .bigcap{color:#a1a1a6}
+.card p.copy{max-width:36em;margin:22px auto 0;font-size:17px;color:var(--ink2);line-height:1.5}
+.card.black p.copy{color:#a1a1a6}
+.card p.copy strong{color:var(--ink);font-weight:600}.card.black p.copy strong{color:#f5f5f7}
+@media (max-width:734px){.grid{grid-template-columns:1fr}.card{padding:44px 24px 40px}}
+
+/* project */
+.shot{margin:48px auto 0;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(255,90,40,.18)}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:48px auto 0;max-width:820px}
+.specs b{display:block;font-size:clamp(28px,3.6vw,40px);font-weight:700;letter-spacing:-.03em}
+.specs span{font-size:15px;color:#a1a1a6}
+.stack{margin:30px auto 0;font-size:15px;color:#86868b}
+@media (max-width:734px){.specs{grid-template-columns:1fr}}
+
+/* experience */
+.timeline{max-width:760px;margin:52px auto 0;text-align:left;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
+.row .when{font-size:15px;color:var(--ink2);padding-top:3px}
+.row h3{font-size:21px;letter-spacing:-.02em;font-weight:600}
+.row .org{font-size:17px;color:var(--ink);margin-top:2px}
+.row p{margin:8px 0 0;font-size:15px;color:var(--ink2);line-height:1.5}
+@media (max-width:600px){.row{grid-template-columns:1fr;gap:4px}}
+
+/* skills */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;max-width:900px;margin:52px auto 0;text-align:left}
+.cols h3{font-size:19px;font-weight:600;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.cols ul{list-style:none;margin:0;padding:0}
+.cols li{font-size:15px;color:var(--ink2);padding:5px 0}
+@media (max-width:734px){.cols{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--tile);color:#6e6e73;font-size:12px;padding:20px 22px 34px;letter-spacing:-.01em}
+footer .in{max-width:980px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+footer a{color:#424245}
+
+/* scroll reveal (only when JS runs, never for reduced motion) */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="gnav" aria-label="Global">
+  <div class="in">
+    <a class="name" href="#top">Aryan Kumar</a>
+    <ul>
+      <li><a href="#highlights">Highlights</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#project">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+    </ul>
+    <a class="cta" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="tile hero" id="top" aria-labelledby="hero-h">
+  <div class="inner">
+    <img class="avatar reveal" src="assets/photo.jpg" width="800" height="800" alt="Portrait of Aryan Kumar">
+    <p class="tag reveal">Aryan Kumar · <span class="grad">Business Analyst</span></p>
+    <h1 class="headline reveal" id="hero-h">Data in.<br>Decisions out.</h1>
+    <p class="sub reveal">I turn messy business data into decisions, and repetitive work into automation. Right now that's AI-led sales enablement for <strong>Hero MotoCorp's dealer network</strong>.</p>
+    <div class="links reveal">
+      <a class="pill" href="mailto:worksaryankumar@gmail.com">Get in touch</a>
+      <a class="pill ghost" href="mailto:worksaryankumar@gmail.com?subject=Resume%20request">Request resume</a>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section class="tile dark" id="highlights" aria-labelledby="hl-h">
+  <div class="inner">
+    <p class="eyebrow reveal">What I do</p>
+    <h2 class="h2 reveal" id="hl-h">Four verbs. <span class="grad">One job.</span></h2>
+    <div class="stats" role="list">
+      <div class="stat reveal" role="listitem"><b class="grad">Analyse.</b><p>Campaign and learning analytics for a national dealer network</p></div>
+      <div class="stat reveal" role="listitem"><b class="grad">Automate.</b><p>Python and Gen AI workflows that take the manual work out of reporting</p></div>
+      <div class="stat reveal" role="listitem"><b class="grad">Enable.</b><p>Sales-enablement content that sales teams actually use</p></div>
+      <div class="stat reveal" role="listitem"><b class="grad">Plan.</b><p>Communication plans for programmes at national scale</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" aria-label="Selected work">
+  <div class="tile" style="padding-bottom:40px">
+    <div class="inner">
+      <p class="eyebrow reveal">Selected work</p>
+      <h2 class="h2 reveal">Problem. Fix. <span class="grad">Result.</span></h2>
+    </div>
+  </div>
+  <div class="grid">
+    <article class="card wide black reveal">
+      <div class="kicker">Hero MotoCorp · 2026</div>
+      <h3>Delivery, fixed.</h3>
+      <div class="big grad">More messages landed.</div>
+      <p class="copy">Training messages weren't reliably reaching dealer sales staff. I traced the failures to their <strong>root causes</strong>, set new send rules, and tested <strong>targeted templates against generic ones</strong>. Delivery improved the following month, and the findings and a way-forward plan went to leadership.</p>
+    </article>
+    <article class="card reveal">
+      <div class="kicker">Hero MotoCorp · 2026</div>
+      <h3>Reporting, automated.</h3>
+      <div class="big grad">Hours back.</div>
+      <p class="copy">A <strong>Python + Gen AI workflow</strong> that pulls campaign reports into trackers and leadership decks, turning a manual reporting cycle into a quick refresh.</p>
+    </article>
+    <article class="card reveal">
+      <div class="kicker">CISPL · 2025</div>
+      <h3>Bids, scored.</h3>
+      <div class="big grad">Sharper calls.</div>
+      <p class="copy">A <strong>data-driven scoring model</strong> for enterprise ERP bids, with evaluation automated through Python and structured prompts. Requirements captured as BRDs/FRDs and user stories.</p>
+    </article>
+    <article class="card wide reveal">
+      <div class="kicker">Hero MotoCorp · 2026</div>
+      <h3>A national competition, planned.</h3>
+      <div class="big grad">Nationwide.</div>
+      <p class="copy">End-to-end communications for a <strong>nationwide sales-skills competition</strong>: stage-by-stage email and WhatsApp plans, plus a review of the training vendor's proposal. Also festive-offer one-pagers and comparative-selling guides in <strong>multiple Indian languages</strong>.</p>
+    </article>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section class="tile dark" id="project" aria-labelledby="pj-h" style="margin-top:12px">
+  <div class="inner">
+    <p class="eyebrow reveal">GBA Reel Pipeline · open source</p>
+    <h2 class="headline reveal" id="pj-h">Raw clips in.<br><span class="grad">Reels out.</span></h2>
+    <p class="sub reveal">An AI-assisted editing pipeline for my car-review page. Whisper transcribes Hinglish, dead air disappears without clipping a word, and captions, graphics and sound land on cue.</p>
+    <div class="links reveal">
+      <a class="pill" href="https://github.com/aryan-kumar-git/gba-reel-pipeline">View on GitHub</a>
+      <a class="chev" href="https://www.instagram.com/gear.badal.aryan/" rel="noopener">Watch the reels</a>
+    </div>
+    <div class="shot reveal">
+      <img src="assets/gba_reel.jpg" width="1650" height="966"
+           alt="Twelve frames from a finished Honda Elevate reel: hook title, engine and torque spec cards, a wheelbase dimension line, word-pop Hinglish captions, a turning-radius card, an ADAS feature list and a verdict stamp.">
+    </div>
+    <div class="specs">
+      <div class="reveal"><b>112 s → 46 s</b><span>raw footage to finished reel</span></div>
+      <div class="reveal"><b>2.6 s</b><span>average shot length</span></div>
+      <div class="reveal"><b>66</b><span>captions and graphics, timed automatically</span></div>
+    </div>
+    <p class="stack reveal">Python · Whisper · ffmpeg · After Effects scripting · Premiere Pro XML</p>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="tile" id="experience" aria-labelledby="ex-h">
+  <div class="inner">
+    <p class="eyebrow reveal">Experience</p>
+    <h2 class="h2 reveal" id="ex-h">Where I've worked.</h2>
+    <div class="timeline">
+      <div class="row reveal"><div class="when">Sep 2026 – now</div><div><h3>Business Analyst</h3><div class="org">LoopClosers.ai · deployed at Hero MotoCorp</div><p>On-site at Hero Sales Academy. Analytics, reporting and campaign strategy for a WhatsApp-based AI learning platform; sales-enablement content and leadership reviews.</p></div></div>
+      <div class="row reveal"><div class="when">Jul 2025 – Jan 2026</div><div><h3>Business Development & Technical Strategy Analyst</h3><div class="org">CISPL · Delhi</div><p>RFP analysis, competitive research and solution positioning for enterprise ERP modernisation deals; BRD/FRD, user stories, process mapping and UAT.</p></div></div>
+      <div class="row reveal"><div class="when">Jul 2025 – now</div><div><h3>Content Creator</h3><div class="org">Gear Badal Aryan · Instagram</div><p>Hinglish car reviews built on on-camera measurements (turning radius, approach and departure angles, ground clearance) and honest buyer verdicts.</p></div></div>
+      <div class="row reveal"><div class="when">2020 – 2024</div><div><h3>B.Tech, Computer Science</h3><div class="org">SRM University</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="tile light" id="skills" aria-labelledby="sk-h">
+  <div class="inner">
+    <p class="eyebrow reveal">Skills</p>
+    <h2 class="h2 reveal" id="sk-h">The toolkit.</h2>
+    <div class="cols">
+      <div class="reveal"><h3>Business analysis</h3><ul><li>Requirements gathering</li><li>BRD / FRD and user stories</li><li>UAT</li><li>Process mapping (as-is / to-be)</li><li>Gap analysis</li><li>Stakeholder management</li><li>RFP and market research</li></ul></div>
+      <div class="reveal"><h3>Data & automation</h3><ul><li>SQL</li><li>Excel (advanced)</li><li>Python, pandas</li><li>Playwright</li><li>Dashboards and KPI reporting</li><li>Campaign analytics</li></ul></div>
+      <div class="reveal"><h3>AI & tools</h3><ul><li>Prompt engineering</li><li>Gen AI (Claude, Gemini)</li><li>Whisper</li><li>PowerPoint, Notion</li><li>After Effects, Premiere Pro</li><li>Photoshop, Illustrator</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="tile" id="contact" aria-labelledby="ct-h">
+  <div class="inner">
+    <h2 class="headline reveal" id="ct-h">Let's <span class="grad">talk.</span></h2>
+    <p class="sub reveal muted">Business analysis, AI in sales, or cars. Email or LinkedIn is the quickest way to reach me.</p>
+    <div class="links reveal">
+      <a class="pill" href="mailto:worksaryankumar@gmail.com">worksaryankumar@gmail.com</a>
+      <a class="pill ghost" href="https://www.linkedin.com/in/aryan-kumar-a39649374/" rel="me noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>Copyright © 2026 Aryan Kumar. Hosted on GitHub Pages.</span>
+    <span><a href="https://github.com/aryan-kumar-git" rel="me noopener">GitHub</a> · <a href="https://www.instagram.com/gear.badal.aryan/" rel="noopener">Instagram</a> · <a href="mailto:worksaryankumar@gmail.com?subject=Resume%20request">Request resume</a></span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  els.forEach(e => io.observe(e));
+})();
+</script>
+</body>
+</html>
