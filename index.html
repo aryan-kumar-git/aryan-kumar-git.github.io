@@ -126,8 +126,10 @@ img{max-width:100%;height:auto;display:block}
 .dark .eyebrow{color:var(--ink3)}
 .dark .sub{color:#f5f5f7}
 .muted{color:var(--ink2)}.dark .muted{color:#a1a1a6}
-.hl{color:var(--accent)}
-.headline .hl,.h2 .hl{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.08em;letter-spacing:-.01em}
+.hl,.card .big.hl,.stat b.hl,.hero .tag .hl{color:var(--accent);font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+span.hl{font-size:1.08em}                    /* the serif has a smaller x-height; this matches it optically to SF Pro */
+.hero .tag .hl{font-size:1.12em;letter-spacing:0}
+::selection{background:rgba(50,130,184,.24)}
 @media (max-width:1068px){.tile{padding:100px 22px}}
 @media (max-width:734px){.tile{padding:72px 22px}}
 
@@ -154,10 +156,10 @@ img{max-width:100%;height:auto;display:block}
 
 /* highlights */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 24px;margin-top:72px}
-.stat b{display:block;font:600 40px/1.1 var(--display);letter-spacing:0}
+.stat b{display:block;font:600 44px/1.05 var(--display);letter-spacing:0}
 .stat p{margin:12px auto 0;max-width:15em;font-size:17px;color:#a1a1a6}
 @media (max-width:1068px){.stats{grid-template-columns:1fr 1fr}}
-@media (max-width:734px){.stat b{font-size:32px;line-height:1.125;letter-spacing:.004em}.stats{margin-top:48px;gap:40px 16px}}
+@media (max-width:734px){.stat b{font-size:36px;line-height:1.1;letter-spacing:0}.stats{margin-top:48px;gap:40px 16px}}
 @media (max-width:359px){.stats{grid-template-columns:1fr;gap:32px}}
 
 /* work grid (bento) */
@@ -169,12 +171,12 @@ img{max-width:100%;height:auto;display:block}
 .card .kicker{font-size:14px;line-height:1.2857742857;font-weight:600;letter-spacing:-.016em;color:var(--ink2);margin-bottom:10px}
 .card.black .kicker{color:var(--ink3)}
 .card h3{font-size:28px;line-height:1.1428571429;letter-spacing:.007em}
-.card .big{font:600 56px/1.0714285714 var(--display);letter-spacing:-.005em;margin:20px 0 0;text-wrap:balance}
+.card .big{font:600 60px/1.05 var(--display);letter-spacing:-.01em;margin:20px 0 0;text-wrap:balance}
 .card p.copy{max-width:34em;margin:24px auto 0;font-size:17px;color:var(--ink2)}
 .card.black p.copy{color:#a1a1a6}
 .card p.copy strong{color:var(--ink);font-weight:600}.card.black p.copy strong{color:#f5f5f7}
-@media (max-width:1068px){.card .big{font-size:48px;line-height:1.0834933333;letter-spacing:-.003em}}
-@media (max-width:734px){.grid{grid-template-columns:1fr}.card{padding:48px 24px 44px}.card h3{font-size:24px;line-height:1.1666666667;letter-spacing:.009em}.card .big{font-size:32px;line-height:1.125;letter-spacing:.004em}}
+@media (max-width:1068px){.card .big{font-size:52px;line-height:1.06}}
+@media (max-width:734px){.grid{grid-template-columns:1fr}.card{padding:48px 24px 44px}.card h3{font-size:24px;line-height:1.1666666667;letter-spacing:.009em}.card .big{font-size:36px;line-height:1.1}}
 
 /* project */
 .shot{margin:56px auto 0;border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 80px rgba(50,130,184,.22)}
@@ -259,7 +261,7 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-web
   <div class="inner">
     <img class="avatar reveal" src="assets/photo.jpg" width="800" height="800" alt="Portrait of Aryan Kumar">
     <p class="tag reveal">Aryan Kumar · <span class="hl">Business Analyst</span></p>
-    <h1 class="headline reveal" id="hero-h">Data in.<br>Decisions out.</h1>
+    <h1 class="headline reveal" id="hero-h">Data in.<br><span class="hl">Decisions out.</span></h1>
     <p class="sub reveal">I turn messy business data into decisions, and repetitive work into automation. Right now that's AI&#8209;led sales enablement for <strong>Hero MotoCorp's dealer network</strong>.</p>
     <div class="links reveal">
       <a class="pill" href="mailto:worksaryankumar@gmail.com">Get in touch</a>
@@ -345,7 +347,7 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-web
 <section class="tile" id="experience" aria-labelledby="ex-h">
   <div class="inner">
     <p class="eyebrow reveal">Experience</p>
-    <h2 class="h2 reveal" id="ex-h">Where I've worked.</h2>
+    <h2 class="h2 reveal" id="ex-h">Where I've <span class="hl">worked.</span></h2>
     <div class="timeline">
       <div class="row reveal"><div class="when">Sep 2026 – now</div><div><h3>Business Analyst</h3><div class="org">LoopClosers.ai · deployed at Hero MotoCorp</div><p>On-site at Hero Sales Academy. Analytics, reporting and campaign strategy for a WhatsApp-based AI learning platform; sales-enablement content and leadership reviews.</p></div></div>
       <div class="row reveal"><div class="when">Jul 2025 – Jan 2026</div><div><h3>Business Development & Technical Strategy Analyst</h3><div class="org">CISPL · Delhi</div><p>RFP analysis, competitive research and solution positioning for enterprise ERP modernisation deals; BRD/FRD, user stories, process mapping and UAT.</p></div></div>
@@ -359,7 +361,7 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-web
 <section class="tile light" id="skills" aria-labelledby="sk-h">
   <div class="inner">
     <p class="eyebrow reveal">Skills</p>
-    <h2 class="h2 reveal" id="sk-h">The toolkit.</h2>
+    <h2 class="h2 reveal" id="sk-h">The <span class="hl">toolkit.</span></h2>
     <div class="cols">
       <div class="reveal"><h3>Business analysis</h3><ul><li>Requirements gathering</li><li>BRD / FRD and user stories</li><li>UAT</li><li>Process mapping (as-is / to-be)</li><li>Gap analysis</li><li>Stakeholder management</li><li>RFP and market research</li></ul></div>
       <div class="reveal"><h3>Data & automation</h3><ul><li>SQL</li><li>Excel (advanced)</li><li>Python, pandas</li><li>Playwright</li><li>Dashboards and KPI reporting</li><li>Campaign analytics</li></ul></div>
