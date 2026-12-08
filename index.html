@@ -195,7 +195,10 @@ span.hl{font-size:1.08em}                    /* the serif has a smaller x-height
 .row h3{font-size:21px;line-height:1.1904761905;letter-spacing:.011em}
 .row .org{font-size:17px;color:var(--ink);margin-top:4px}
 .row p{margin:8px 0 0;font-size:17px;color:var(--ink2)}
-@media (max-width:734px){.row{grid-template-columns:1fr;gap:6px;padding:24px 0}.row h3{font-size:19px;letter-spacing:.012em}}
+.row .logos{display:flex;align-items:center;gap:8px;margin:14px 0 0}
+.row .logos img{display:block;width:44px;height:44px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.row .logos .x{font-size:15px;line-height:1;color:var(--ink2);padding:0 2px}
+@media (max-width:734px){.row .logos{margin:10px 0 8px}.row .logos img{width:40px;height:40px;border-radius:9px}.row{grid-template-columns:1fr;gap:6px;padding:24px 0}.row h3{font-size:19px;letter-spacing:.012em}}
 
 /* skills */
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;max-width:920px;margin:56px auto 0;text-align:left}
@@ -350,10 +353,10 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-web
     <p class="eyebrow reveal">Experience</p>
     <h2 class="h2 reveal" id="ex-h">Where I've <span class="hl">worked.</span></h2>
     <div class="timeline">
-      <div class="row reveal"><div class="when">Sep 2026 – now</div><div><h3>Business Analyst</h3><div class="org">LoopClosers.ai · deployed at Hero MotoCorp</div><p>On-site at Hero Sales Academy. Analytics, reporting and campaign strategy for a WhatsApp-based AI learning platform; sales-enablement content and leadership reviews.</p></div></div>
-      <div class="row reveal"><div class="when">Jul 2025 – Jan 2026</div><div><h3>Business Development & Technical Strategy Analyst</h3><div class="org">CISPL · Delhi</div><p>RFP analysis, competitive research and solution positioning for enterprise ERP modernisation deals; BRD/FRD, user stories, process mapping and UAT.</p></div></div>
-      <div class="row reveal"><div class="when">Jul 2025 – now</div><div><h3>Content Creator</h3><div class="org">Gear Badal Aryan · Instagram</div><p>Hinglish car reviews built on on-camera measurements (turning radius, approach and departure angles, ground clearance) and honest buyer verdicts.</p></div></div>
-      <div class="row reveal"><div class="when">2020 – 2024</div><div><h3>B.Tech, Computer Science</h3><div class="org">SRM University</div></div></div>
+      <div class="row reveal"><div class="when">Sep 2026 – now<div class="logos" aria-hidden="true"><img src="assets/logos/loopclosers.png" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="x">×</span><img src="assets/logos/hero.svg" alt="" width="44" height="44" loading="lazy" decoding="async"></div></div><div><h3>Business Analyst</h3><div class="org">LoopClosers.ai · deployed at Hero MotoCorp</div><p>On-site at Hero Sales Academy. Analytics, reporting and campaign strategy for a WhatsApp-based AI learning platform; sales-enablement content and leadership reviews.</p></div></div>
+      <div class="row reveal"><div class="when">Jul 2025 – Jan 2026<div class="logos" aria-hidden="true"><img src="assets/logos/cispl.png" alt="" width="44" height="44" loading="lazy" decoding="async"></div></div><div><h3>Business Development & Technical Strategy Analyst</h3><div class="org">CISPL · Delhi</div><p>RFP analysis, competitive research and solution positioning for enterprise ERP modernisation deals; BRD/FRD, user stories, process mapping and UAT.</p></div></div>
+      <div class="row reveal"><div class="when">Jul 2025 – now<div class="logos" aria-hidden="true"><img src="assets/logos/instagram.svg" alt="" width="44" height="44" loading="lazy" decoding="async"></div></div><div><h3>Content Creator</h3><div class="org">Gear Badal Aryan · Instagram</div><p>Hinglish car reviews built on on-camera measurements (turning radius, approach and departure angles, ground clearance) and honest buyer verdicts.</p></div></div>
+      <div class="row reveal"><div class="when">2020 – 2024<div class="logos" aria-hidden="true"><img src="assets/logos/srm.png" alt="" width="44" height="44" loading="lazy" decoding="async"></div></div><div><h3>B.Tech, Computer Science</h3><div class="org">SRM University</div></div></div>
     </div>
   </div>
 </section>
