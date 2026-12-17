@@ -235,6 +235,218 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-web
 .js .reveal{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease-reveal),transform 1s var(--ease-reveal)}
 .js .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.gnav ul,.gnav .chevron svg,.gnav .theme svg{transition:none!important}}
+
+/* ---------- preview: whole-page redesign ---------- */
+:root{--mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
+.num{display:inline-flex;align-items:center;gap:10px;font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0 0 16px}
+.num::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+.num span{color:var(--link);letter-spacing:0}
+.dark .num{color:#a1a1a6}.dark .num span{color:var(--ice)}
+h2 .dim,.h2 .dim{color:var(--ink2)}.dark h2 .dim{color:#86868b}
+
+/* 01 verbs: pinned list + scrolling examples */
+.verbs .vgrid{max-width:1180px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;text-align:left}
+/* the tile clips with overflow:hidden, which turns it into a scroll box and breaks sticky; clip does not */
+.tile.verbs{overflow:visible;overflow:clip}
+.vstick{position:sticky;top:calc(var(--nav-h) + 72px);align-self:start}
+.vlist{list-style:none;margin:48px 0 0;padding:0}
+.vlist li{font:600 44px/1.2 var(--display);letter-spacing:0;color:#6e6e73;transition:color .4s var(--ease),transform .4s var(--ease-reveal);transform-origin:left center}
+.vlist li.on{color:#f5f5f7;transform:translateX(10px)}
+.vlist li.on::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ice);margin:0 14px 6px -24px;vertical-align:middle}
+.vpanels{display:grid;gap:24px}
+.vp{min-height:62vh;display:flex;flex-direction:column;justify-content:center;background:#1d1d1f;border-radius:var(--radius);padding:40px 40px 44px;box-shadow:inset 0 0 0 1px var(--black-card-line)}
+.vp h3{font-size:28px;line-height:1.14;color:#f5f5f7;margin-top:24px}
+.vp p{margin:10px 0 0;font-size:19px;line-height:1.42;color:#a1a1a6;max-width:26em}
+.vfig svg{display:block;width:100%;max-width:420px;height:auto}
+.vb{fill:#3a3a3c;transform-box:fill-box;transform-origin:50% 100%}
+.vline{fill:none;stroke:var(--ice);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.belt{stroke:#3a3a3c;stroke-width:4;stroke-linecap:round}
+.gear{fill:#3a3a3c;transform-box:view-box;transform-origin:160px 90px}.gear .hole{fill:#1d1d1f}
+.doc rect{fill:#2c2c2e;stroke:#636366}.doc path{stroke:#8e8e93;stroke-width:2;stroke-linecap:round}
+.doc{transform:translate(260px,118px)}
+.pg{fill:#2c2c2e}.hd2{fill:var(--ice)}.wl{fill:#636366;transform-box:fill-box;transform-origin:0 50%}
+.phone{fill:none;stroke:#636366;stroke-width:3}.bub rect{fill:var(--ice)}.bub path{stroke:var(--slate);stroke-width:2.5;stroke-linecap:round}
+.bub{transform-box:fill-box;transform-origin:0 100%}
+.tl{stroke:#3a3a3c;stroke-width:4;stroke-linecap:round}.tlp{stroke:var(--ice);stroke-width:4;stroke-linecap:round;transform-box:fill-box;transform-origin:0 50%}
+.ms{fill:var(--ice);stroke:#1d1d1f;stroke-width:4}.vt{fill:#a1a1a6;font:500 13px var(--mono)}
+
+/* 02 work: bento of case files */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;padding:0 12px;max-width:1440px;margin:0 auto}
+.case{background:var(--card);border-radius:var(--radius);padding:40px;display:flex;flex-direction:column;gap:28px;text-align:left;overflow:hidden}
+.case.c-a,.case.c-d{grid-column:span 4;flex-direction:row;align-items:center}
+.case.c-d{flex-direction:row-reverse}
+.case.c-b,.case.c-c{grid-column:span 2}
+.case .cfig{flex:1 1 52%;min-width:0}.case .ctext{flex:1 1 48%;min-width:0}
+.case svg{display:block;width:100%;height:auto;overflow:visible}
+.case .kicker{font-size:14px;line-height:1.29;font-weight:600;letter-spacing:-.016em;color:var(--ink2);margin-bottom:10px}
+.case h3{font-size:28px;line-height:1.14;letter-spacing:.007em}
+.case .big{font:600 40px/1.08 var(--display);letter-spacing:-.005em;color:var(--accent);margin:12px 0 0;text-wrap:balance}
+.case p.copy{margin:18px 0 0;font-size:17px;color:var(--ink2);max-width:34em}
+.case p.copy strong{color:var(--ink);font-weight:600}
+.case text{font:500 12px var(--mono);fill:var(--ink2);letter-spacing:0}
+.case .node,.case .panel{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.case .route{stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 5}
+.case .ln2{fill:none;stroke:var(--ink2);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.case .rcp{stroke:var(--accent)}
+.case .chk{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.case .dot{fill:var(--accent);opacity:0}
+.case .pillr{fill:var(--accent)}.case .rule text{fill:var(--btn-text)}
+[data-theme="dark"] .case .pillr{fill:var(--ice)}
+.case .hdr{fill:var(--line)}.case .gl2{stroke:var(--line);stroke-width:1}
+.case .sweep{fill:var(--accent);opacity:0}
+.case .flow{stroke:var(--ink2);stroke-width:2;stroke-dasharray:5 5}
+.case .ttl{fill:var(--line)}
+.case .bar{fill:var(--accent);transform-box:fill-box;transform-origin:50% 100%}
+.case .chip2{fill:var(--accent);opacity:0}
+.case .rank{font:600 15px var(--display);fill:var(--ink2)}
+.case .trk{fill:var(--line)}.case .fill{fill:var(--accent);transform-box:fill-box;transform-origin:0 50%}
+.case .bid.top .card2{stroke:var(--accent);stroke-width:2}
+.case .pick rect{fill:var(--accent)}.case .pick text{fill:var(--btn-text);font-weight:600}
+[data-theme="dark"] .case .pick rect{fill:var(--ice)}
+.case .nd{fill:var(--line)}.case .nd.n3{fill:var(--accent)}
+.case .hub rect{fill:var(--accent)}.case .hub text{fill:var(--btn-text);font-weight:600}.case .hub .ch{opacity:0}
+[data-theme="dark"] .case .hub rect{fill:var(--ice)}
+.case .seg{fill:var(--accent)}
+@media (max-width:1068px){
+  .verbs .vgrid{grid-template-columns:1fr;gap:40px}.vstick{position:static}.vlist{display:none}.vp{min-height:0}
+  .bento{grid-template-columns:1fr 1fr}.case.c-a,.case.c-d{grid-column:1/-1}.case.c-b,.case.c-c{grid-column:span 1}
+}
+@media (max-width:734px){
+  .bento{grid-template-columns:1fr}.case.c-a,.case.c-d,.case.c-b,.case.c-c{grid-column:1/-1;flex-direction:column;align-items:stretch}
+  .case{padding:28px 24px 32px}.case h3{font-size:24px}.case .big{font-size:32px}.vp{padding:28px 24px 32px}.vp h3{font-size:24px}
+}
+
+/* 03 projects: studio of three phones */
+.studio .swide{max-width:1180px}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:64px auto 0;max-width:980px}
+.ph{margin:0;display:flex;flex-direction:column;align-items:center;gap:22px}
+.ph .frame{width:min(100%,250px);aspect-ratio:9/16;border-radius:34px;padding:8px;background:#1d1d1f;box-shadow:0 0 0 1px #3a3a3c,0 30px 80px rgba(50,130,184,.22)}
+.ph video{display:block;width:100%;height:100%;object-fit:cover;border-radius:27px;background:#111}
+.ph figcaption{text-align:center}
+.ph .pname{display:block;font:500 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#a1a1a6;margin-bottom:10px}
+.ph b{display:block;font:600 24px/1.17 var(--display);letter-spacing:.009em;color:#f5f5f7}
+.ph .acc{color:var(--ice)}
+.pdetails{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:72px auto 0;text-align:left;max-width:1180px}
+.pd{border-top:1px solid #3a3a3c;padding-top:24px}
+.pd h3{font-size:21px;line-height:1.19;color:#f5f5f7}
+.pd > p{margin:10px 0 0;font-size:15px;line-height:1.47;color:#a1a1a6}
+.pd .specs{grid-template-columns:1fr;gap:14px;margin:24px 0 0;max-width:none}
+.pd .specs b{font-size:28px;line-height:1.1}
+.pd .specs span{margin-top:2px}
+.pd .stack{margin:20px 0 0;text-align:left;color:#a1a1a6}
+.pd .links{justify-content:flex-start;margin-top:18px}
+.pd .pill{font-size:14px;padding:8px 16px}.pd .chev{font-size:15px}
+@media (max-width:1068px){.pdetails{grid-template-columns:1fr;gap:32px;max-width:640px}}
+@media (max-width:734px){.phones{grid-template-columns:1fr;gap:56px;max-width:280px}}
+
+/* contact gets the photo */
+#contact .avatar{width:120px;height:120px;margin-bottom:28px}
+
+/* motion: only when the visitor allows it; the static state above is the finished frame */
+@media (prefers-reduced-motion:no-preference){
+  .case .p1{animation:p1 8s infinite var(--ease)}
+  .case .p1f{animation:p1f 8s infinite var(--ease)}
+  .case .p2{animation:p2 8s infinite var(--ease)}
+  .case .rcp{animation:hit 8s infinite}
+  .case .chk{animation:chk 8s infinite}
+  .case .rule{animation:rule 8s infinite var(--ease-reveal)}
+  .case .sweep{animation:sweep 7s infinite steps(1)}
+  .case .flow{animation:flow 1s infinite linear}
+  .case .bar{animation:bar 7s infinite var(--ease-reveal)}
+  .case .chip2{animation:chip2 7s infinite var(--ease)}
+  .case .bid{animation:bid 7s infinite cubic-bezier(.65,0,.35,1)}
+  .case .fill{animation:fill 7s infinite var(--ease-reveal)}
+  .case .bid.top .card2{animation:top 7s infinite}
+  .case .pick{animation:pick 7s infinite var(--ease-reveal)}
+  .case .nd.n1{animation:n1 9s infinite}.case .nd.n2{animation:n2 9s infinite}.case .nd.n3{animation:n3 9s infinite}
+  .case .s1{animation:s1 9s infinite}.case .s2{animation:s2 9s infinite}.case .s3{animation:s3 9s infinite}
+  .case .hub .em{animation:em 3s infinite}.case .hub .ch{animation:ch 3s infinite}
+  .vb{animation:vb 4s infinite var(--ease-reveal)}
+  .vline{animation:vline 4s infinite var(--ease)}
+  .gear{animation:spin 4s infinite linear}
+  .doc{animation:doc 4s infinite linear}
+  .wl{animation:wl 4.5s infinite var(--ease-reveal)}
+  .bub{animation:bub 4.5s infinite var(--ease-reveal)}
+  .tlp{animation:tlp 4s infinite var(--ease)}
+  .ms{animation:ms 4s infinite}
+}
+@keyframes p1{0%{transform:translate(0,0);opacity:0}4%{opacity:1}34%{transform:translate(calc(var(--dx)*1px),calc(var(--dy)*1px));opacity:1}40%,100%{transform:translate(calc(var(--dx)*1px),calc(var(--dy)*1px));opacity:0}}
+@keyframes p1f{0%{transform:translate(0,0);opacity:0;fill:var(--accent)}4%{opacity:1}20%{transform:translate(calc(var(--dx)*.5px),calc(var(--dy)*.5px));fill:var(--accent)}23%{transform:translate(calc(var(--dx)*.5px),calc(var(--dy)*.5px));fill:#d70015;opacity:1}34%,100%{transform:translate(calc(var(--dx)*.5px),calc(var(--dy)*.5px + 30px));fill:#d70015;opacity:0}}
+@keyframes p2{0%,50%{transform:translate(0,0);opacity:0}53%{opacity:1}80%{transform:translate(calc(var(--dx)*1px),calc(var(--dy)*1px));opacity:1}86%,100%{transform:translate(calc(var(--dx)*1px),calc(var(--dy)*1px));opacity:0}}
+@keyframes hit{0%,79%{stroke:var(--line)}82%,97%{stroke:var(--accent)}100%{stroke:var(--line)}}
+@keyframes chk{0%,80%{opacity:0}84%,97%{opacity:1}100%{opacity:0}}
+@keyframes rule{0%,40%{opacity:0;transform:translateY(6px)}46%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes sweep{0%{opacity:.14;transform:translateY(0)}12%{transform:translateY(38px)}24%{transform:translateY(76px)}36%{transform:translateY(114px)}48%,100%{opacity:0;transform:translateY(114px)}}
+@keyframes flow{to{stroke-dashoffset:-10}}
+@keyframes bar{0%,26%{transform:scaleY(0)}40%,88%{transform:scaleY(1)}96%,100%{transform:scaleY(0)}}
+@keyframes chip2{0%{transform:translate(0,0);opacity:0}6%{opacity:1}28%{transform:translate(calc(var(--dx)*1px),calc(var(--dy)*1px));opacity:1}32%,100%{transform:translate(calc(var(--dx)*1px),calc(var(--dy)*1px));opacity:0}}
+@keyframes bid{0%,40%{transform:translateY(var(--from))}58%,94%{transform:none}100%{transform:translateY(var(--from))}}
+@keyframes fill{0%,6%{transform:scaleX(0)}30%,94%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes top{0%,58%{stroke:var(--line);stroke-width:1.5}64%,94%{stroke:var(--accent);stroke-width:2}100%{stroke:var(--line)}}
+@keyframes pick{0%,60%{opacity:0;transform:translateX(-8px)}66%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes n1{0%,4%{fill:var(--line)}8%,30%{fill:var(--accent)}36%,100%{fill:var(--line)}}
+@keyframes n2{0%,4%{fill:var(--line)}8%,63%{fill:var(--accent)}69%,100%{fill:var(--line)}}
+@keyframes n3{0%,4%{fill:var(--line)}8%,94%{fill:var(--accent)}100%{fill:var(--line)}}
+@keyframes s1{0%,4%{fill:var(--line)}8%,94%{fill:var(--accent)}100%{fill:var(--line)}}
+@keyframes s2{0%,37%{fill:var(--line)}41%,94%{fill:var(--accent)}100%{fill:var(--line)}}
+@keyframes s3{0%,70%{fill:var(--line)}74%,94%{fill:var(--accent)}100%{fill:var(--line)}}
+@keyframes em{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}
+@keyframes ch{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}
+@keyframes vb{0%{transform:scaleY(0)}30%,85%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes vline{0%,30%{stroke-dashoffset:1}60%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes doc{0%{transform:translate(20px,118px);opacity:0}10%{opacity:1}45%{fill:inherit}50%{transform:translate(160px,118px)}90%{opacity:1}100%{transform:translate(300px,118px);opacity:0}}
+@keyframes wl{0%{transform:scaleX(0)}25%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes bub{0%,45%{transform:scale(0);opacity:0}58%,88%{transform:scale(1);opacity:1}100%{transform:scale(0);opacity:0}}
+@keyframes tlp{0%{transform:scaleX(0)}75%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes ms{0%,10%{fill:#3a3a3c}20%,90%{fill:var(--ice)}100%{fill:#3a3a3c}}
+
+/* ---------- preview: new hero ---------- */
+.hero2{padding-top:72px;padding-bottom:96px}
+.hero2 .h2grid{max-width:1180px;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:56px;align-items:center;text-align:left}
+.hero2 .tag{display:flex;align-items:center;gap:12px}
+.chip-av{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 30%;box-shadow:var(--avatar-shadow)}
+.hero2 .sub{margin:20px 0 0;font-size:24px;line-height:1.1666666667;max-width:22em;color:var(--ink2)}
+.hero2 .sub strong{color:var(--ink)}
+.hero2 .links{justify-content:flex-start}
+.d2d-wrap{position:relative}
+.d2d{margin:0;background:var(--tile);border-radius:var(--radius);padding:14px 18px 16px;box-shadow:0 1px 0 var(--line) inset}
+.d2d-file{display:flex;align-items:center;gap:6px;font:500 12px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:0;color:var(--ink2);padding:4px 2px 6px}
+.d2d-file .dot{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.d2d-file span:last-child{margin-left:8px;transition:color .4s var(--ease)}
+#d2d{display:block;width:100%;height:auto;overflow:visible}
+#d2d text{font-family:ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:0}
+.d2d .chip rect{fill:var(--bg);stroke:var(--line)}
+.d2d .chip text{fill:var(--ink2);font-size:13px;font-weight:500}
+.d2d .chip.bad rect{stroke:#d70015;stroke-dasharray:3 3}
+.d2d .chip.bad text{fill:#d70015}
+[data-theme="dark"] .d2d .chip.bad rect{stroke:#ff6961}[data-theme="dark"] .d2d .chip.bad text{fill:#ff6961}
+.d2d .gl{stroke:var(--line);stroke-width:1}
+.d2d .ax{fill:var(--ink2);font-size:12px}
+#d2dLine{fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.d2d .pt{fill:var(--accent);stroke:var(--tile);stroke-width:3;transform-box:fill-box;transform-origin:center}
+.d2d .ring{fill:none;stroke:var(--accent);stroke-width:2;transform-box:fill-box;transform-origin:center}
+.d2d .call rect{fill:var(--blue)}
+.d2d .call text{fill:var(--btn-text);font:600 15px var(--text);letter-spacing:-.01em}
+.d2d .call path{stroke:var(--btn-text)}
+.d2d .call .note{fill:var(--ink2);font:500 12px ui-monospace,"SF Mono",Menlo,monospace}
+.d2d-steps{display:flex;justify-content:space-between;gap:8px;list-style:none;margin:6px 2px 0;padding:0;counter-reset:s}
+.d2d-steps li{counter-increment:s;font:500 12px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:0;color:var(--ink2);opacity:.55;transition:opacity .35s var(--ease),color .35s var(--ease)}
+.d2d-steps li::before{content:counter(s) " \00b7  "}
+.d2d-steps li.on{opacity:1;color:var(--ink)}
+.d2d-steps li.on:last-child{color:var(--link)}
+.d2d-replay{position:absolute;top:12px;right:16px;font:400 12px/1 var(--text);letter-spacing:-.01em;color:var(--link);background:none;border:0;padding:6px 8px;border-radius:980px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
+.d2d-replay.show{opacity:1;pointer-events:auto}
+.d2d-replay:hover{text-decoration:underline}
+@media (max-width:1068px){
+  .hero2 .h2grid{grid-template-columns:1fr;gap:44px;text-align:center}
+  .hero2 .tag,.hero2 .links{justify-content:center}
+  .hero2 .sub{margin:16px auto 0;font-size:21px;line-height:1.3809523810}
+  .d2d-wrap{max-width:560px;width:100%;margin:0 auto}
+}
+@media (max-width:734px){.hero2{padding-top:44px;padding-bottom:64px}.d2d{padding:10px 12px 12px}.chip-av{width:36px;height:36px}
+  .d2d .ax{font-size:17px}.d2d .chip text{font-size:15px}.d2d .call text{font-size:18px}.d2d .call .note{display:none}}
+@media (max-width:480px){.d2d-steps li::before{content:none}.d2d-steps li{font-size:11px}}
 </style>
 </head>
 <body>
@@ -260,120 +472,125 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-web
 
 <main id="main">
 
-<!-- HERO -->
-<section class="tile hero" id="top" aria-labelledby="hero-h">
-  <div class="inner">
-    <img class="avatar reveal" src="assets/photo.jpg" width="800" height="800" alt="Portrait of Aryan Kumar">
-    <p class="tag reveal">Aryan Kumar · <span class="hl">Business Analyst</span></p>
-    <h1 class="headline reveal" id="hero-h">Data in.<br><span class="hl">Decisions out.</span></h1>
-    <p class="sub reveal">I turn messy business data into decisions, and repetitive work into automation. Right now that's AI&#8209;led sales enablement for <strong>Hero MotoCorp's dealer network</strong>.</p>
-    <div class="links reveal">
-      <a class="pill" href="mailto:worksaryankumar@gmail.com">Get in touch</a>
-      <a class="pill ghost req" href="mailto:worksaryankumar@gmail.com?subject=Resume%20request&amp;body=Hi%20Aryan%2C%0D%0A%0D%0AI%27d%20like%20to%20request%20your%20resume%20for%20a%20role%20we%27re%20hiring%20for.%0D%0A%0D%0AJob%20title%3A%20%0D%0A%0D%0AKey%20requirements%3A%20%0D%0A%0D%0ASalary%20range%3A%20%0D%0A%0D%0AThanks%2C%0D%0A">Request resume</a>
+<!-- HERO (preview: Show the transformation) -->
+<section class="tile hero hero2" id="top" aria-labelledby="hero-h">
+  <div class="inner h2grid">
+    <div class="h2copy">
+      <p class="tag reveal"><img class="chip-av" src="assets/photo.jpg" width="800" height="800" alt="Portrait of Aryan Kumar"><span>Aryan Kumar · <span class="hl">Business Analyst</span></span></p>
+      <h1 class="headline reveal" id="hero-h">Data in.<br><span class="hl">Decisions out.</span></h1>
+      <p class="sub reveal">I turn messy business data into decisions, and repetitive work into automation. Right now that's AI&#8209;led sales enablement for <strong>Hero MotoCorp's dealer network</strong>.</p>
+      <div class="links reveal">
+        <a class="pill" href="mailto:worksaryankumar@gmail.com">Get in touch</a>
+        <a class="pill ghost req" href="mailto:worksaryankumar@gmail.com">Request resume</a>
+      </div>
+    </div>
+    <div class="d2d-wrap reveal">
+      <figure class="d2d" role="img" aria-label="Animation: scattered raw data, some of it broken, is cleaned into a table, becomes a trend line, and ends in a decision.">
+        <div class="d2d-file"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span id="d2dFile">raw_export_FINAL_v3.csv</span></div>
+        <svg id="d2d" viewBox="0 0 560 420" aria-hidden="true">
+          <g id="d2dGrid"></g><g id="d2dAxis"></g><path id="d2dLine" pathLength="1"/><g id="d2dDots"></g>
+          <g id="d2dChips"></g><g id="d2dCall"></g>
+        </svg>
+        <ol class="d2d-steps" aria-hidden="true"><li>Raw</li><li>Cleaned</li><li>Trend</li><li>Decision</li></ol>
+      </figure>
+      <button class="d2d-replay" type="button" id="d2dReplay">Replay</button>
     </div>
   </div>
 </section>
 
-<!-- HIGHLIGHTS -->
-<section class="tile dark" id="highlights" aria-labelledby="hl-h">
-  <div class="inner">
-    <p class="eyebrow reveal">What I do</p>
-    <h2 class="h2 reveal" id="hl-h">Four verbs. <span class="hl">One job.</span></h2>
-    <div class="stats" role="list">
-      <div class="stat reveal" role="listitem"><b class="hl">Analyse.</b><p>Campaign and learning analytics for a national dealer network</p></div>
-      <div class="stat reveal" role="listitem"><b class="hl">Automate.</b><p>Python and Gen AI workflows that take the manual work out of reporting</p></div>
-      <div class="stat reveal" role="listitem"><b class="hl">Enable.</b><p>Sales-enablement content that sales teams actually use</p></div>
-      <div class="stat reveal" role="listitem"><b class="hl">Plan.</b><p>Communication plans for programmes at national scale</p></div>
+<!-- HIGHLIGHTS (preview) -->
+<section class="tile dark verbs" id="highlights" aria-labelledby="hl-h">
+  <div class="inner vgrid">
+    <div class="vstick">
+      <p class="num reveal"><span>01</span>What I do</p>
+      <h2 class="h2 reveal" id="hl-h">Four verbs.<br><span class="dim">One job.</span></h2>
+      <ol class="vlist" aria-hidden="true"><li data-k="0">Analyse.</li><li data-k="1">Automate.</li><li data-k="2">Enable.</li><li data-k="3">Plan.</li></ol>
+    </div>
+    <div class="vpanels" role="list">
+      <article class="vp reveal" role="listitem" data-k="0"><div class="vfig vf-analyse"><svg viewBox="0 0 320 180" aria-hidden="true"><rect class="vb" x="40" y="110" width="26" height="40" rx="4" style="animation-delay:0.0s"/><rect class="vb" x="82" y="86" width="26" height="64" rx="4" style="animation-delay:0.12s"/><rect class="vb" x="124" y="98" width="26" height="52" rx="4" style="animation-delay:0.24s"/><rect class="vb" x="166" y="62" width="26" height="88" rx="4" style="animation-delay:0.36s"/><rect class="vb" x="208" y="74" width="26" height="76" rx="4" style="animation-delay:0.48s"/><rect class="vb" x="250" y="38" width="26" height="112" rx="4" style="animation-delay:0.6s"/><path class="vline" pathLength="1" d="M53 104L95 80L137 92L179 56L221 68L263 32"/></svg></div><h3>Analyse.</h3><p>Campaign and learning analytics for a national dealer network</p></article>
+      <article class="vp reveal" role="listitem" data-k="1"><div class="vfig vf-automate"><svg viewBox="0 0 320 180" aria-hidden="true"><line class="belt" x1="20" y1="140" x2="300" y2="140"/><g class="gear"><rect x="156" y="52" width="8" height="14" rx="2" transform="rotate(0 160 90)"/><rect x="156" y="52" width="8" height="14" rx="2" transform="rotate(45 160 90)"/><rect x="156" y="52" width="8" height="14" rx="2" transform="rotate(90 160 90)"/><rect x="156" y="52" width="8" height="14" rx="2" transform="rotate(135 160 90)"/><rect x="156" y="52" width="8" height="14" rx="2" transform="rotate(180 160 90)"/><rect x="156" y="52" width="8" height="14" rx="2" transform="rotate(225 160 90)"/><rect x="156" y="52" width="8" height="14" rx="2" transform="rotate(270 160 90)"/><rect x="156" y="52" width="8" height="14" rx="2" transform="rotate(315 160 90)"/><circle cx="160" cy="90" r="26"/><circle class="hole" cx="160" cy="90" r="9"/></g><g class="doc" style="animation-delay:0.0s"><rect x="-14" y="-18" width="28" height="36" rx="4"/><path d="M-7 -6h14M-7 1h14M-7 8h9"/></g><g class="doc" style="animation-delay:-1.33s"><rect x="-14" y="-18" width="28" height="36" rx="4"/><path d="M-7 -6h14M-7 1h14M-7 8h9"/></g><g class="doc" style="animation-delay:-2.66s"><rect x="-14" y="-18" width="28" height="36" rx="4"/><path d="M-7 -6h14M-7 1h14M-7 8h9"/></g></svg></div><h3>Automate.</h3><p>Python and Gen AI workflows that take the manual work out of reporting</p></article>
+      <article class="vp reveal" role="listitem" data-k="2"><div class="vfig vf-enable"><svg viewBox="0 0 320 180" aria-hidden="true"><rect class="pg" x="40" y="24" width="130" height="140" rx="8"/><rect class="hd2" x="54" y="38" width="70" height="10" rx="5"/><rect class="wl" x="54" y="62" width="100" height="6" rx="3" style="animation-delay:0.0s"/><rect class="wl" x="54" y="78" width="92" height="6" rx="3" style="animation-delay:0.25s"/><rect class="wl" x="54" y="94" width="84" height="6" rx="3" style="animation-delay:0.5s"/><rect class="wl" x="54" y="110" width="76" height="6" rx="3" style="animation-delay:0.75s"/><rect class="wl" x="54" y="126" width="68" height="6" rx="3" style="animation-delay:1.0s"/><rect class="phone" x="212" y="30" width="72" height="128" rx="12"/><g class="bub"><rect x="222" y="70" width="54" height="26" rx="10"/><path d="M230 79h30M230 86h20"/></g></svg></div><h3>Enable.</h3><p>Sales-enablement content that sales teams actually use</p></article>
+      <article class="vp reveal" role="listitem" data-k="3"><div class="vfig vf-plan"><svg viewBox="0 0 320 180" aria-hidden="true"><line class="tl" x1="40" y1="96" x2="280" y2="96"/><line class="tlp" x1="40" y1="96" x2="280" y2="96"/><circle class="ms" cx="40" cy="96" r="9" style="animation-delay:0.0s"/><text class="vt" x="40" y="132" text-anchor="middle">brief</text><circle class="ms" cx="120" cy="96" r="9" style="animation-delay:0.6s"/><text class="vt" x="120" y="132" text-anchor="middle">stage 1</text><circle class="ms" cx="200" cy="96" r="9" style="animation-delay:1.2s"/><text class="vt" x="200" y="132" text-anchor="middle">stage 2</text><circle class="ms" cx="280" cy="96" r="9" style="animation-delay:1.7999999999999998s"/><text class="vt" x="280" y="132" text-anchor="middle">final</text></svg></div><h3>Plan.</h3><p>Communication plans for programmes at national scale</p></article>
     </div>
   </div>
 </section>
 
-<!-- WORK -->
+<!-- WORK (preview) -->
 <section id="work" aria-label="Selected work">
   <div class="tile" style="padding-bottom:48px">
     <div class="inner">
-      <p class="eyebrow reveal">Selected work</p>
-      <h2 class="h2 reveal">Problem. Fix. <span class="hl">Result.</span></h2>
+      <p class="num reveal"><span>02</span>Selected work</p>
+      <h2 class="h2 reveal">Problem. Fix. <span class="dim">Result.</span></h2>
     </div>
   </div>
-  <div class="grid">
-    <article class="card wide reveal">
-      <div class="kicker">Hero MotoCorp · 2026</div>
-      <h3>Delivery, fixed.</h3>
-      <div class="big hl">More messages landed.</div>
-      <p class="copy">Training messages weren't reliably reaching dealer sales staff. I traced the failures to their <strong>root causes</strong>, set new send rules, and tested <strong>targeted templates against generic ones</strong>. Delivery improved the following month, and the findings and a way-forward plan went to leadership.</p>
+  <div class="bento">
+    <article class="case c-a reveal">
+      <div class="cfig"><svg viewBox="0 0 440 240" role="img" aria-label="Diagram: some messages fail on the way to their recipients; after new send rules, every message lands."><g class="ln"><line class="route" x1="96" y1="120" x2="344" y2="28"/><line class="route" x1="96" y1="120" x2="344" y2="74"/><line class="route" x1="96" y1="120" x2="344" y2="120"/><line class="route" x1="96" y1="120" x2="344" y2="166"/><line class="route" x1="96" y1="120" x2="344" y2="212"/></g><rect class="node" x="24" y="96" width="72" height="48" rx="10"/><path class="ln2" d="M38 108h44v24h-44z M38 108l22 14l22-14"/><g class="rule"><rect class="pillr" x="18" y="156" width="84" height="22" rx="11"/><text x="60" y="171" text-anchor="middle">new rules</text></g><rect class="node rcp" x="344" y="12" width="32" height="32" rx="8"/><path class="chk" d="M352 28l5 5l9-10"/><circle class="dot p1" cx="96" cy="120" r="5" style="--dx:248;--dy:-92"/><circle class="dot p2" cx="96" cy="120" r="5" style="--dx:248;--dy:-92"/><rect class="node rcp f" x="344" y="58" width="32" height="32" rx="8"/><path class="chk" d="M352 74l5 5l9-10"/><circle class="dot p1f" cx="96" cy="120" r="5" style="--dx:248;--dy:-46"/><circle class="dot p2" cx="96" cy="120" r="5" style="--dx:248;--dy:-46"/><rect class="node rcp" x="344" y="104" width="32" height="32" rx="8"/><path class="chk" d="M352 120l5 5l9-10"/><circle class="dot p1" cx="96" cy="120" r="5" style="--dx:248;--dy:0"/><circle class="dot p2" cx="96" cy="120" r="5" style="--dx:248;--dy:0"/><rect class="node rcp f" x="344" y="150" width="32" height="32" rx="8"/><path class="chk" d="M352 166l5 5l9-10"/><circle class="dot p1f" cx="96" cy="120" r="5" style="--dx:248;--dy:46"/><circle class="dot p2" cx="96" cy="120" r="5" style="--dx:248;--dy:46"/><rect class="node rcp" x="344" y="196" width="32" height="32" rx="8"/><path class="chk" d="M352 212l5 5l9-10"/><circle class="dot p1" cx="96" cy="120" r="5" style="--dx:248;--dy:92"/><circle class="dot p2" cx="96" cy="120" r="5" style="--dx:248;--dy:92"/></svg></div>
+      <div class="ctext"><div class="kicker">Hero MotoCorp · 2026</div><h3>Delivery, fixed.</h3><div class="big">More messages landed.</div><p class="copy">Training messages weren't reliably reaching dealer sales staff. I traced the failures to their <strong>root causes</strong>, set new send rules, and tested <strong>targeted templates against generic ones</strong>. Delivery improved the following month, and the findings and a way-forward plan went to leadership.</p></div>
     </article>
-    <article class="card reveal">
-      <div class="kicker">Hero MotoCorp · 2026</div>
-      <h3>Reporting, automated.</h3>
-      <div class="big hl">Hours back.</div>
-      <p class="copy">A <strong>Python + Gen AI workflow</strong> that pulls campaign reports into trackers and leadership decks, turning a manual reporting cycle into a quick refresh.</p>
+    <article class="case c-b reveal">
+      <div class="cfig"><svg viewBox="0 0 440 240" role="img" aria-label="Diagram: rows from a spreadsheet flow automatically into the bars of a report slide."><rect class="panel" x="20" y="30" width="150" height="180" rx="10"/><rect class="hdr" x="20" y="30" width="150" height="26" rx="10"/><line class="gl2" x1="20" x2="170" y1="94" y2="94"/><line class="gl2" x1="20" x2="170" y1="132" y2="132"/><line class="gl2" x1="20" x2="170" y1="170" y2="170"/><line class="gl2" x1="70" x2="70" y1="56" y2="210"/><line class="gl2" x1="120" x2="120" y1="56" y2="210"/><rect class="sweep" x="21" y="56" width="148" height="38"/><path class="flow" d="M180 120H242"/><path class="ln2" d="M236 114l8 6l-8 6"/><text class="lbl" x="211" y="108" text-anchor="middle">auto</text><rect class="panel" x="252" y="40" width="168" height="160" rx="10"/><rect class="ttl" x="266" y="54" width="80" height="8" rx="4"/><rect class="bar" x="272" y="120" width="22" height="60" rx="3" style="animation-delay:0.0s"/><rect class="chip2" x="80" y="70" width="30" height="10" rx="3" style="--dx:188;--dy:45;animation-delay:0.0s"/><rect class="bar" x="308" y="96" width="22" height="84" rx="3" style="animation-delay:0.5s"/><rect class="chip2" x="80" y="108" width="30" height="10" rx="3" style="--dx:224;--dy:-17;animation-delay:0.5s"/><rect class="bar" x="344" y="108" width="22" height="72" rx="3" style="animation-delay:1.0s"/><rect class="chip2" x="80" y="146" width="30" height="10" rx="3" style="--dx:260;--dy:-43;animation-delay:1.0s"/><rect class="bar" x="380" y="76" width="22" height="104" rx="3" style="animation-delay:1.5s"/><rect class="chip2" x="80" y="184" width="30" height="10" rx="3" style="--dx:296;--dy:-113;animation-delay:1.5s"/></svg></div>
+      <div class="ctext"><div class="kicker">Hero MotoCorp · 2026</div><h3>Reporting, automated.</h3><div class="big">Hours back.</div><p class="copy">A <strong>Python + Gen AI workflow</strong> that pulls campaign reports into trackers and leadership decks, turning a manual reporting cycle into a quick refresh.</p></div>
     </article>
-    <article class="card reveal">
-      <div class="kicker">CISPL · 2025</div>
-      <h3>Bids, scored.</h3>
-      <div class="big hl">Sharper calls.</div>
-      <p class="copy">A <strong>data-driven scoring model</strong> for enterprise ERP bids, with evaluation automated through Python and structured prompts. Requirements captured as BRDs/FRDs and user stories.</p>
+    <article class="case c-c reveal">
+      <div class="cfig"><svg viewBox="0 0 440 240" role="img" aria-label="Diagram: four bids are scored, then sorted into a ranked list with the best one picked."><text class="rank" x="22" y="48" text-anchor="middle">1</text><text class="rank" x="22" y="98" text-anchor="middle">2</text><text class="rank" x="22" y="148" text-anchor="middle">3</text><text class="rank" x="22" y="198" text-anchor="middle">4</text><g class="bid top" style="--from:100px"><rect class="panel card2" x="40" y="22" width="300" height="40" rx="10"/><text class="lbl" x="58" y="47">Bid A</text><rect class="trk" x="130" y="38" width="180" height="8" rx="4"/><rect class="fill" x="130" y="38" width="166" height="8" rx="4"/></g><g class="bid" style="--from:100px"><rect class="panel card2" x="40" y="72" width="300" height="40" rx="10"/><text class="lbl" x="58" y="97">Bid C</text><rect class="trk" x="130" y="88" width="180" height="8" rx="4"/><rect class="fill" x="130" y="88" width="126" height="8" rx="4"/></g><g class="bid" style="--from:-100px"><rect class="panel card2" x="40" y="122" width="300" height="40" rx="10"/><text class="lbl" x="58" y="147">Bid B</text><rect class="trk" x="130" y="138" width="180" height="8" rx="4"/><rect class="fill" x="130" y="138" width="99" height="8" rx="4"/></g><g class="bid" style="--from:-100px"><rect class="panel card2" x="40" y="172" width="300" height="40" rx="10"/><text class="lbl" x="58" y="197">Bid D</text><rect class="trk" x="130" y="188" width="180" height="8" rx="4"/><rect class="fill" x="130" y="188" width="61" height="8" rx="4"/></g><g class="pick"><rect x="352" y="31" width="64" height="22" rx="11"/><text x="384" y="46" text-anchor="middle">pick</text></g></svg></div>
+      <div class="ctext"><div class="kicker">CISPL · 2025</div><h3>Bids, scored.</h3><div class="big">Sharper calls.</div><p class="copy">A <strong>data-driven scoring model</strong> for enterprise ERP bids, with evaluation automated through Python and structured prompts. Requirements captured as BRDs/FRDs and user stories.</p></div>
     </article>
-    <article class="card wide reveal">
-      <div class="kicker">Hero MotoCorp · 2026</div>
-      <h3>A national competition, planned.</h3>
-      <div class="big hl">Nationwide.</div>
-      <p class="copy">End-to-end communications for a <strong>nationwide sales-skills competition</strong>: stage-by-stage email and WhatsApp plans, plus a review of the training vendor's proposal. Also festive-offer one-pagers and comparative-selling guides in <strong>multiple Indian languages</strong>.</p>
+    <article class="case c-d reveal">
+      <div class="cfig"><svg viewBox="0 0 440 240" role="img" aria-label="Diagram: a nationwide competition narrows from many participants in stage 1 to a few in the final, with email and chat plans at each stage."><g class="ln"><line class="route" x1="220" y1="95" x2="60" y2="40"/><line class="route" x1="220" y1="95" x2="110" y2="72"/><line class="route" x1="220" y1="95" x2="70" y2="124"/><line class="route" x1="220" y1="95" x2="140" y2="152"/><line class="route" x1="220" y1="95" x2="182" y2="40"/><line class="route" x1="220" y1="95" x2="250" y2="30"/><line class="route" x1="220" y1="95" x2="300" y2="62"/><line class="route" x1="220" y1="95" x2="360" y2="40"/><line class="route" x1="220" y1="95" x2="392" y2="92"/><line class="route" x1="220" y1="95" x2="340" y2="132"/><line class="route" x1="220" y1="95" x2="282" y2="152"/><line class="route" x1="220" y1="95" x2="200" y2="162"/><line class="route" x1="220" y1="95" x2="120" y2="112"/><line class="route" x1="220" y1="95" x2="392" y2="162"/><line class="route" x1="220" y1="95" x2="36" y2="170"/><line class="route" x1="220" y1="95" x2="236" y2="128"/></g><circle class="nd n2" cx="60" cy="40" r="5"/><circle class="nd n1" cx="110" cy="72" r="5"/><circle class="nd n1" cx="70" cy="124" r="5"/><circle class="nd n2" cx="140" cy="152" r="5"/><circle class="nd n1" cx="182" cy="40" r="5"/><circle class="nd n2" cx="250" cy="30" r="5"/><circle class="nd n3" cx="300" cy="62" r="5"/><circle class="nd n2" cx="360" cy="40" r="5"/><circle class="nd n2" cx="392" cy="92" r="5"/><circle class="nd n1" cx="340" cy="132" r="5"/><circle class="nd n2" cx="282" cy="152" r="5"/><circle class="nd n1" cx="200" cy="162" r="5"/><circle class="nd n3" cx="120" cy="112" r="5"/><circle class="nd n1" cx="392" cy="162" r="5"/><circle class="nd n1" cx="36" cy="170" r="5"/><circle class="nd n1" cx="236" cy="128" r="5"/><g class="hub"><rect x="188" y="84" width="64" height="22" rx="11"/><text class="em" x="220" y="99" text-anchor="middle">email</text><text class="ch" x="220" y="99" text-anchor="middle">chat</text></g><rect class="seg s1" x="40" y="198" width="114" height="10" rx="5"/><text class="lbl" x="40" y="230">stage 1</text><rect class="seg s2" x="160" y="198" width="114" height="10" rx="5"/><text class="lbl" x="160" y="230">stage 2</text><rect class="seg s3" x="280" y="198" width="114" height="10" rx="5"/><text class="lbl" x="280" y="230">final</text></svg></div>
+      <div class="ctext"><div class="kicker">Hero MotoCorp · 2026</div><h3>A national competition, planned.</h3><div class="big">Nationwide.</div><p class="copy">End-to-end communications for a <strong>nationwide sales-skills competition</strong>: stage-by-stage email and WhatsApp plans, plus a review of the training vendor's proposal. Also festive-offer one-pagers and comparative-selling guides in <strong>multiple Indian languages</strong>.</p></div>
     </article>
   </div>
 </section>
 
-<!-- PROJECT -->
-<section class="tile dark" id="project" aria-labelledby="pj-h" style="margin-top:12px">
-  <div class="inner">
-    <p class="eyebrow reveal">GBA Reel Pipeline · open source</p>
-    <h2 class="headline reveal" id="pj-h">Raw clips in.<br><span class="hl">Reels out.</span></h2>
-    <p class="sub reveal">An AI-assisted editing pipeline for my car-review page. Whisper transcribes Hinglish, dead air disappears without clipping a word, and captions, graphics and sound land on cue.</p>
-    <div class="links reveal">
-      <a class="pill" href="https://github.com/aryan-kumar-git/gba-reel-pipeline">View on GitHub</a>
-      <a class="chev" href="https://www.instagram.com/gear.badal.aryan/" rel="noopener">Watch the reels</a>
+<!-- PROJECT (preview) -->
+<section class="tile dark studio" id="project" aria-labelledby="pj-h" style="margin-top:12px">
+  <div class="inner swide">
+    <p class="num reveal"><span>03</span>Projects</p>
+    <h2 class="h2 reveal" id="pj-h">Built in code.<br><span class="dim">Shipped as Reels.</span></h2>
+    <div class="phones">
+      <figure class="ph reveal">
+        <div class="frame"><video muted loop playsinline preload="none" poster="assets/media/pipeline.jpg" data-src="assets/media/pipeline.mp4" aria-label="A finished car-review reel playing, made by the editing pipeline"></video></div>
+        <figcaption><span class="pname">GBA Reel Pipeline</span><b>Raw clips in.<br><span class="acc">Reels out.</span></b></figcaption>
+      </figure>
+      <figure class="ph reveal">
+        <div class="frame"><video muted loop playsinline preload="none" poster="assets/media/explainer.jpg" data-src="assets/media/explainer.mp4" aria-label="A clip from an animated 3D explainer on engine-oil change intervals"></video></div>
+        <figcaption><span class="pname">GBA 3D Explainer</span><b>A voice note in.<br><span class="acc">A 3D explainer out.</span></b></figcaption>
+      </figure>
+      <figure class="ph reveal">
+        <div class="frame"><video muted loop playsinline preload="none" poster="assets/media/garage.jpg" data-src="assets/media/garage.mp4" aria-label="An 8-bit pixel-art engine firing in slow motion"></video></div>
+        <figcaption><span class="pname">Aryan's Garage</span><b>No camera. No voice.<br><span class="acc">Just code.</span></b></figcaption>
+      </figure>
     </div>
-    <div class="shot reveal">
-      <img src="assets/gba_reel.jpg" width="1650" height="966"
-           alt="Twelve frames from a finished Honda Elevate reel: hook title, engine and torque spec cards, a wheelbase dimension line, word-pop Hinglish captions, a turning-radius card, an ADAS feature list and a verdict stamp.">
-    </div>
-    <div class="specs">
+    <div class="pdetails">
+      <article class="pd reveal" id="project-pipeline"><h3>GBA Reel Pipeline</h3><p>An AI-assisted editing pipeline for my car-review page. Whisper transcribes Hinglish, dead air disappears without clipping a word, and captions, graphics and sound land on cue.</p><div class="specs">
       <div class="reveal"><b>112 s → 46 s</b><span>raw footage to finished reel</span></div>
       <div class="reveal"><b>2.6 s</b><span>average shot length</span></div>
       <div class="reveal"><b>66</b><span>captions and graphics, timed automatically</span></div>
-    </div>
-    <p class="stack reveal">Python · Whisper · ffmpeg · After Effects scripting · Premiere Pro XML</p>
-  </div>
-</section>
-
-<section class="tile dark" id="project-3d" aria-labelledby="pj2-h" style="margin-top:12px">
-  <div class="inner">
-    <p class="eyebrow reveal">GBA 3D Explainer · open source</p>
-    <h2 class="headline reveal" id="pj2-h">A voice note in.<br><span class="hl">A 3D explainer out.</span></h2>
-    <p class="sub reveal">A scripted pipeline that turns my recorded voice into an animated explainer Reel. The room echo is cleaned without changing a word, Blender builds and animates every scene in Python, and captions, labels, a lip-synced avatar and sound land on the voice's timing.</p>
-    <div class="links reveal">
-      <a class="pill" href="https://github.com/aryan-kumar-git/gba-3d-explainer">View on GitHub</a>
+    </div><p class="stack">Python · Whisper · ffmpeg · After Effects scripting · Premiere Pro XML</p><div class="links">
+      <a class="pill" href="https://github.com/aryan-kumar-git/gba-reel-pipeline">View on GitHub</a>
       <a class="chev" href="https://www.instagram.com/gear.badal.aryan/" rel="noopener">Watch the reels</a>
-    </div>
-    <div class="shot reveal">
-      <img src="assets/gba_3d.jpg" width="1662" height="978" loading="lazy" decoding="async"
-           alt="Twelve frames from an animated explainer on engine-oil change intervals: Papa versus the service booklet, a MYTH stamp on a dipstick, a dirty oil drop, odometer and calendar checks, the booklet's normal and severe pages, four driving-condition plinths, interval towers, a covered car, oil and filter, and a simple-rule board.">
-    </div>
-    <div class="specs">
+    </div></article>
+      <article class="pd reveal" id="project-3d"><h3>GBA 3D Explainer</h3><p>A scripted pipeline that turns my recorded voice into an animated explainer Reel. The room echo is cleaned without changing a word, Blender builds and animates every scene in Python, and captions, labels, a lip-synced avatar and sound land on the voice's timing.</p><div class="specs">
       <div class="reveal"><b>10 stages</b><span>voice note to finished Reel, all scripted</span></div>
       <div class="reveal"><b>1,715</b><span>frames rendered in Blender Cycles</span></div>
       <div class="reveal"><b>0</b><span>3D models downloaded: every prop is built in code</span></div>
+    </div><p class="stack">Python · Blender (bpy, Cycles) · Pillow · ffmpeg · Character Animator · DSP de-reverb</p><div class="links">
+      <a class="pill" href="https://github.com/aryan-kumar-git/gba-3d-explainer">View on GitHub</a>
+      <a class="chev" href="https://www.instagram.com/gear.badal.aryan/" rel="noopener">Watch the reels</a>
+    </div></article>
+      <article class="pd reveal" id="project-garage"><h3>Aryan's Garage</h3><p>An 8-bit series that explains how cars work in simple English, made entirely in code. Python draws the pixel art, one shared clock drives the slow motion and every sound, and the soundtrack is synthesised from scratch, so picture and sound never drift.</p>
+        <div class="specs"><div class="reveal"><b>24 s</b><span>a seamless loop per episode</span></div><div class="reveal"><b>1 clock</b><span>drives picture and sound</span></div><div class="reveal"><b>0</b><span>cameras, voices or licensed sounds</span></div></div>
+        <p class="stack">Python · Pillow · NumPy · ffmpeg</p><div class="links"><a class="chev" href="https://www.instagram.com/gear.badal.aryan/" rel="noopener">Watch the reels</a></div></article>
     </div>
-    <p class="stack reveal">Python · Blender (bpy, Cycles) · Pillow · ffmpeg · Character Animator · DSP de-reverb</p>
   </div>
 </section>
 
 <!-- EXPERIENCE -->
 <section class="tile" id="experience" aria-labelledby="ex-h">
   <div class="inner">
-    <p class="eyebrow reveal">Experience</p>
-    <h2 class="h2 reveal" id="ex-h">Where I've <span class="hl">worked.</span></h2>
+    <p class="num reveal"><span>04</span>Experience</p>
+    <h2 class="h2 reveal" id="ex-h">Where I've <span class="dim">worked.</span></h2>
     <div class="timeline">
       <div class="row reveal"><div class="when">Sep 2026 – now<div class="logos" aria-hidden="true"><img src="assets/logos/loopclosers.png" alt="" width="44" height="44" loading="lazy" decoding="async"><span class="x">×</span><img src="assets/logos/hero.svg" alt="" width="44" height="44" loading="lazy" decoding="async"></div></div><div><h3>Business Analyst</h3><div class="org">LoopClosers.ai · deployed at Hero MotoCorp</div><p>On-site at Hero Sales Academy. Analytics, reporting and campaign strategy for a WhatsApp-based AI learning platform; sales-enablement content and leadership reviews.</p></div></div>
       <div class="row reveal"><div class="when">Jul 2025 – Jan 2026<div class="logos" aria-hidden="true"><img src="assets/logos/cispl.png" alt="" width="44" height="44" loading="lazy" decoding="async"></div></div><div><h3>Business Development & Technical Strategy Analyst</h3><div class="org">CISPL · Delhi</div><p>RFP analysis, competitive research and solution positioning for enterprise ERP modernisation deals; BRD/FRD, user stories, process mapping and UAT.</p></div></div>
@@ -386,8 +603,8 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-web
 <!-- SKILLS -->
 <section class="tile light" id="skills" aria-labelledby="sk-h">
   <div class="inner">
-    <p class="eyebrow reveal">Skills</p>
-    <h2 class="h2 reveal" id="sk-h">The <span class="hl">toolkit.</span></h2>
+    <p class="num reveal"><span>05</span>Toolkit</p>
+    <h2 class="h2 reveal" id="sk-h">The <span class="dim">toolkit.</span></h2>
     <div class="cols">
       <div class="reveal"><h3>Business analysis</h3><ul><li>Requirements gathering</li><li>BRD / FRD and user stories</li><li>UAT</li><li>Process mapping (as-is / to-be)</li><li>Gap analysis</li><li>Stakeholder management</li><li>RFP and market research</li></ul></div>
       <div class="reveal"><h3>Data & automation</h3><ul><li>SQL</li><li>Excel (advanced)</li><li>Python, pandas</li><li>Playwright</li><li>Dashboards and KPI reporting</li><li>Campaign analytics</li></ul></div>
@@ -399,6 +616,7 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-web
 <!-- CONTACT -->
 <section class="tile" id="contact" aria-labelledby="ct-h">
   <div class="inner">
+    <img class="avatar reveal" src="assets/photo.jpg" width="800" height="800" alt="Portrait of Aryan Kumar">
     <h2 class="headline reveal" id="ct-h">Let's <span class="hl">talk.</span></h2>
     <p class="sub reveal muted">Business analysis, AI in sales, or cars. Email or LinkedIn is the quickest way to reach me.</p>
     <div class="links reveal">
@@ -505,6 +723,135 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-web
   sheet.addEventListener("click", e => { if (e.target === sheet) sheet.close(); });   // tap outside to close
   sheet.addEventListener("close", () => { copy.textContent = "Copy template"; });
   document.querySelectorAll("a.req").forEach(a => a.addEventListener("click", e => { e.preventDefault(); sheet.showModal(); }));
+})();
+</script>
+
+<script>
+(() => {   // 01: highlight the verb whose example is in the middle of the screen
+  const items = document.querySelectorAll(".vlist li"), panels = document.querySelectorAll(".vp");
+  if (!items.length || !("IntersectionObserver" in window)) return;
+  const set = k => items.forEach(li => li.classList.toggle("on", li.dataset.k === k));
+  set("0");
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(e.target.dataset.k); }), { rootMargin: "-45% 0px -45% 0px" });
+  panels.forEach(p => io.observe(p));
+})();
+(() => {   // 03: phones load their loop only when seen, play while on screen; reduced motion keeps the poster
+  const vids = document.querySelectorAll(".ph video");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  }), { threshold: 0.25 });
+  vids.forEach(v => io.observe(v));
+})();
+</script>
+
+<script>
+(() => {   // hero animation: raw data -> cleaned table -> trend -> decision (plays once; reduced motion shows the end state)
+  const NS = "http://www.w3.org/2000/svg", svg = document.getElementById("d2d");
+  if (!svg) return;
+  const $ = id => document.getElementById(id), el = (tag, attrs = {}, parent) => {
+    const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const COLS = 8, X = i => 70 + i * 60, ROWS = [130, 178, 226];
+  const VALS = [["4,210","3,980","4,105"],["3,870","4,020","3,760"],["4,060","4,180","3,990"],["4,590","4,410","4,720"],
+                ["4,980","5,060","4,870"],["4,700","4,860","4,650"],["5,820","5,640","5,910"],["6,740","6,520","6,910"]];
+  const TREND = [300, 316, 296, 254, 222, 238, 162, 104];
+  const BAD = ["NULL","#REF!","N/A","dup","??","--"];
+  const file = $("d2dFile"), steps = [...document.querySelectorAll(".d2d-steps li")], replay = $("d2dReplay");
+  const FILES = ["raw_export_FINAL_v3.csv", "cleaned: 24 rows, 6 removed", "weekly trend", "decision"];
+  const step = k => { steps.forEach((s, i) => s.classList.toggle("on", i <= k)); file.textContent = FILES[k]; };
+  const T = 4000, off = ms => Math.min(1, ms / T);
+  const tf = (x, y, r = 0, s = 1) => `translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;
+  const OUT = "cubic-bezier(.22,1,.36,1)", INOUT = "cubic-bezier(.65,0,.35,1)";
+  let anims = [], timers = [];
+
+  function build() {
+    ["d2dGrid", "d2dAxis", "d2dDots", "d2dChips", "d2dCall"].forEach(id => $(id).replaceChildren());
+    for (let k = 0; k < 4; k++) el("line", {class: "gl", x1: 40, x2: 520, y1: 100 + k * 72, y2: 100 + k * 72}, $("d2dGrid"));
+    for (let i = 0; i < COLS; i++) { const t = el("text", {class: "ax", "text-anchor": "middle"}, $("d2dAxis")); t.textContent = "W" + (i + 1); }
+    $("d2dLine").setAttribute("d", "M" + TREND.map((y, i) => X(i) + " " + y).join(" L"));
+    TREND.forEach((y, i) => el("circle", {class: "pt", cx: X(i), cy: y, r: i === COLS - 1 ? 7 : 5.5}, $("d2dDots")));
+    el("circle", {class: "ring", cx: X(7), cy: TREND[7], r: 13}, $("d2dDots"));
+    const call = el("g", {class: "call"}, $("d2dCall"));
+    el("rect", {x: 0, y: 0, width: 140, height: 34, rx: 17}, call);
+    el("path", {d: "M16 17.5l5 5 9-10", fill: "none", "stroke-width": 2.4, "stroke-linecap": "round", "stroke-linejoin": "round"}, call);
+    const ct = el("text", {x: 38, y: 22.5}, call); ct.textContent = "Decision";
+    const nt = el("text", {class: "note", x: 0, y: 54}, call); nt.textContent = "act on the trend";
+    const chips = [];
+    VALS.forEach((col, i) => col.forEach((v, j) => chips.push({v, bad: false, gx: X(i), gy: ROWS[j], col: i})));
+    BAD.forEach(v => chips.push({v, bad: true}));
+    chips.forEach(c => {
+      c.sx = 40 + rnd() * 480; c.sy = 40 + rnd() * 330; c.r = (rnd() - .5) * 36; c.d = rnd() * 650;
+      c.g = el("g", {class: "chip" + (c.bad ? " bad" : "")}, $("d2dChips"));
+      const w = c.v.length * 8.2 + 16; el("rect", {x: -w / 2, y: -13, width: w, height: 26, rx: 7}, c.g);
+      const t = el("text", {"text-anchor": "middle", y: 4.5}, c.g); t.textContent = c.v;
+    });
+    return chips;
+  }
+  const A = (node, kf, opts) => { const a = node.animate(kf, Object.assign({duration: T, fill: "both"}, opts)); anims.push(a); return a; };
+
+  function play(instant) {
+    anims.forEach(a => a.cancel()); timers.forEach(clearTimeout); anims = []; timers = [];
+    replay.classList.remove("show");
+    const chips = build();
+    const axis = [...$("d2dAxis").children], dots = [...$("d2dDots").querySelectorAll(".pt")];
+    const ring = $("d2dDots").querySelector(".ring"), call = $("d2dCall").firstChild, line = $("d2dLine");
+    if (instant) {
+      chips.forEach(c => c.g.style.opacity = 0);
+      axis.forEach((t, i) => { t.setAttribute("x", X(i)); t.setAttribute("y", 372); });
+      line.style.strokeDashoffset = 0; call.setAttribute("transform", `translate(${X(7) - 162},${TREND[7] - 64})`);
+      step(3); replay.classList.add("show"); return;
+    }
+    line.style.strokeDashoffset = "";
+    chips.forEach(c => {
+      const dx = (rnd() - .5) * 18, dy = (rnd() - .5) * 18;
+      if (c.bad) {
+        A(c.g, [
+          {offset: 0, transform: tf(c.sx, c.sy, c.r, .6), opacity: 0},
+          {offset: off(c.d + 380), transform: tf(c.sx + dx, c.sy + dy, c.r, 1), opacity: 1, easing: "linear"},
+          {offset: off(1050), transform: tf(c.sx + dx, c.sy + dy, c.r, 1), opacity: 1},
+          {offset: off(1150), transform: tf(c.sx + dx, c.sy + dy, c.r + 9, 1)},
+          {offset: off(1250), transform: tf(c.sx + dx, c.sy + dy, c.r - 9, 1)},
+          {offset: off(1350), transform: tf(c.sx + dx, c.sy + dy, c.r, 1), opacity: 1, easing: "cubic-bezier(.5,0,.9,.5)"},
+          {offset: off(1750), transform: tf(c.sx + dx, c.sy + dy + 60, c.r + 25, .8), opacity: 0},
+          {offset: 1, transform: tf(c.sx + dx, c.sy + dy + 60, c.r + 25, .8), opacity: 0}]);
+      } else {
+        const m = 1200 + c.col * 45, p = 2350 + c.col * 40, T3 = TREND[c.col];
+        A(c.g, [
+          {offset: 0, transform: tf(c.sx, c.sy, c.r, .6), opacity: 0},
+          {offset: off(c.d + 380), transform: tf(c.sx + dx, c.sy + dy, c.r, 1), opacity: 1, easing: "linear"},
+          {offset: off(m), transform: tf(c.sx + dx, c.sy + dy, c.r, 1), opacity: 1, easing: INOUT},
+          {offset: off(m + 650), transform: tf(c.gx, c.gy, 0, 1), opacity: 1},
+          {offset: off(p), transform: tf(c.gx, c.gy, 0, 1), opacity: 1, easing: INOUT},
+          {offset: off(p + 520), transform: tf(c.gx, T3, 0, .25), opacity: 0},
+          {offset: 1, transform: tf(c.gx, T3, 0, .25), opacity: 0}]);
+      }
+    });
+    axis.forEach((t, i) => { t.setAttribute("x", 0); t.setAttribute("y", 0);
+      A(t, [{offset: 0, transform: `translate(${X(i)}px,96px)`, opacity: 0},
+            {offset: off(1750 + i * 30), transform: `translate(${X(i)}px,96px)`, opacity: 0, easing: OUT},
+            {offset: off(2050 + i * 30), transform: `translate(${X(i)}px,96px)`, opacity: 1, easing: INOUT},
+            {offset: off(2350 + i * 40), transform: `translate(${X(i)}px,96px)`, opacity: 1, easing: INOUT},
+            {offset: off(2900 + i * 40), transform: `translate(${X(i)}px,372px)`, opacity: 1},
+            {offset: 1, transform: `translate(${X(i)}px,372px)`, opacity: 1}]); });
+    A($("d2dGrid"), [{opacity: 0}, {opacity: 0, offset: off(2500)}, {opacity: 1, offset: off(2950)}, {opacity: 1}]);
+    dots.forEach((d, i) => A(d, [{offset: 0, transform: "scale(0)"}, {offset: off(2700 + i * 40), transform: "scale(0)", easing: OUT},
+                                {offset: off(3000 + i * 40), transform: "scale(1)"}, {offset: 1, transform: "scale(1)"}]));
+    A(line, [{strokeDashoffset: 1}, {strokeDashoffset: 1, offset: off(2800), easing: INOUT}, {strokeDashoffset: 0, offset: off(3500)}, {strokeDashoffset: 0}]);
+    A(ring, [{offset: 0, transform: "scale(0)", opacity: 0}, {offset: off(3450), transform: "scale(.4)", opacity: 0, easing: OUT},
+             {offset: off(3800), transform: "scale(1.15)", opacity: 1}, {offset: 1, transform: "scale(1)", opacity: 1}]);
+    const cx = X(7) - 162, cy = TREND[7] - 64;
+    A(call, [{offset: 0, transform: `translate(${cx}px,${cy + 10}px)`, opacity: 0}, {offset: off(3500), transform: `translate(${cx}px,${cy + 10}px)`, opacity: 0, easing: OUT},
+             {offset: off(3850), transform: `translate(${cx}px,${cy}px)`, opacity: 1}, {offset: 1, transform: `translate(${cx}px,${cy}px)`, opacity: 1}]);
+    step(0);
+    [[1100, 1], [2400, 2], [3500, 3]].forEach(([ms, k]) => timers.push(setTimeout(() => step(k), ms)));
+    timers.push(setTimeout(() => replay.classList.add("show"), T + 200));
+  }
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  replay.addEventListener("click", () => play(false));
+  const start = () => play(reduce);
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(start, 250));
 })();
 </script>
 </body>
